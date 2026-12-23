@@ -2,7 +2,7 @@ body{--wine:#702127;--book:FrankRuehl,David,"Frank Ruhl Libre",serif;--navy:#301
 body .site-header{background:#eee6dc url(paper.webp) center/cover;border-bottom:1px solid #af907454;color:#221914}
 body .site-header .brand{color:#211612;font:700 clamp(24px,2.08vw,34px)/1.16 var(--book);white-space:nowrap;border-bottom:3px solid var(--wine);border-radius:0 0 30% 8%;text-decoration:none}
 body .site-header .main-nav{gap:clamp(5px,.75vw,14px)}
-body .site-header .main-nav a{background:#fffaf375;box-shadow:inset 0 0 0 1px #86624445;color:#361b15;opacity:1;padding:10px clamp(9px,1vw,19px);border-radius:20px 5px 20px 5px;font:700 clamp(17px,1.32vw,23px)/1.2 David,serif;text-decoration:none;transition:background .2s,color .2s}
+body .site-header .main-nav a{background:#fffaf375;box-shadow:inset 0 0 0 1px #86624445;color:#361b15;opacity:1;padding:10px clamp(9px,1vw,19px);border-radius:40px;font:700 clamp(17px,1.32vw,23px)/1.2 David,serif;text-decoration:none;transition:background .2s,color .2s}
 body .site-header .main-nav a:is(:hover,:focus-visible,:last-child),body .newsletter-modal .newsletter-submit,body .write-mail .gmail-compose,body .site-unified-button:not(.whatsapp-icon-link){background:var(--wine)!important;color:#fffaf3!important;border-color:var(--wine)!important}
 body .site-header .main-nav a:last-child{box-shadow:0 3px 8px #57261028}
 body :focus-visible{outline:3px solid #ad6c24;outline-offset:4px}
@@ -18,7 +18,7 @@ body .article-content>:not(h1){margin-inline:8%}
 body .article-content .article-meta{padding-top:15px}
 body .article-body-text{font-family:Arial,sans-serif;font-size:clamp(17px,1.35vw,21px);line-height:1.82}
 body .article-cta,body .start-here,body .booking-box,body .landing-top,body .course-proof-strip{background:#eee2d4 url(paper.webp) center/cover;color:#291915}
-body .article-cta{border-radius:60px 10px 60px 10px}
+body .article-cta{border-radius:50% 50% 34px 34px/46px 46px 34px 34px}
 body .article-cta :is(h2,h3,p),body .letters-hero :is(h1,p),body .archive-hero :is(h1,p),body .landing-top :is(h1,p){color:#311c18}
 body .archive-hero{--story-image:url(/assets/img/site/ancient-manuscript.webp);font:18px/1.5 Arial}
 body .letters-hero{--story-image:url(58.webp)}
@@ -29,13 +29,13 @@ body :is(.lectures-hero-image img,.landing-top img:not(.landing-logo),.article-i
 body .course-hero-shade{background:linear-gradient(90deg,transparent 10%,#f6eee2ed 55%,#f6eee2)}
 body :is(.course-section,.page-section,.story-section,.landing-section):nth-of-type(even){background:#f6ede3}
 body .site-footer{background:#321b18}
-body .weekly-open{color:var(--wine);background:#fcf6ed;border:1px solid #aa795c;border-radius:20px 5px;padding:10px 18px;font:700 18px David,serif;cursor:pointer}
+body .weekly-open{color:var(--wine);background:#fcf6ed;border:1px solid #aa795c;border-radius:40px;padding:10px 18px;font:700 18px David,serif;cursor:pointer}
 body:not(.home-course) .weekly-open{display:block;margin:0 auto 24px}
-body .write-mail{position:fixed;inset:0;width:min(420px,92vw);margin:auto;padding:42px 25px 25px;background:#f9f1e5 url(paper.webp) center/cover;border:1px solid #ba9979;border-radius:45px 12px;text-align:center;color:#311d18;box-sizing:border-box}
+body .write-mail{position:fixed;inset:0;width:min(420px,92vw);margin:auto;padding:42px 25px 25px;background:#f9f1e5 url(paper.webp) center/cover;border:1px solid #ba9979;border-radius:44px;text-align:center;color:#311d18;box-sizing:border-box}
 .write-mail::backdrop{background:#211616a6}
 .write-mail form button{position:absolute;left:14px;top:10px;border:0;background:none;font-size:28px;cursor:pointer}
 body .write-mail h2{font:700 36px var(--book);margin:0}
-body .write-mail :is(a,input,.copy-address){box-sizing:border-box;display:block;width:100%;font:18px/1.3 Arial;text-decoration:none;color:var(--wine);margin-top:12px;padding:12px 6px;border:1px solid #936547;border-radius:18px 5px;text-align:center;background:#fffaf5;cursor:pointer}
+body .write-mail :is(a,input,.copy-address){box-sizing:border-box;display:block;width:100%;font:18px/1.3 Arial;text-decoration:none;color:var(--wine);margin-top:12px;padding:12px 6px;border:1px solid #936547;border-radius:40px;text-align:center;background:#fffaf5;cursor:pointer}
 body .write-mail input{color:#291d18;cursor:text}
 body .newsletter-modal{z-index:11000}
 @media(max-width:1150px){
@@ -164,3 +164,46 @@ body :is(.home-course :is(h1,h2),.article-content h1,.archive-hero h1,.page-hero
  .hero .cta:first-child{animation:invite 1.5s ease-in-out 1.7s 2}
  @keyframes invite{50%{transform:translateY(-4px);box-shadow:0 11px 20px #4a1d1738}}
 }
+
+/* Round, sculpted shapes on the older pages */
+body{--relief:0 0 0 7px #f6ecdf,0 0 0 9px #d3bd9f,0 0 0 15px #eadbc6,0 0 0 16px #cdb798,0 16px 30px 10px #49261822}
+html body .article-content{border-radius:50% 50% 44px 44px/110px 110px 44px 44px!important;box-shadow:var(--relief)}
+body .article-wrap{padding-bottom:50px}
+html body .article-body-text img{border-radius:28px!important;box-shadow:0 10px 26px #49261826}
+html body .article-cta{margin-top:44px;border-radius:50% 50% 40px 40px/60px 60px 40px 40px!important;padding-top:52px;border:0;box-shadow:var(--relief)}
+body :is(.context-video,.context-video .video-frame){border-radius:34px}
+body .related-articles :is(a,li){border-radius:34px}
+body :is(.btn,.site-unified-button,.whatsapp-icon-link,.landing-btn){border-radius:40px!important}
+body .landing-video{border-radius:50% 50% 24px 24px/40% 40% 24px 24px;box-shadow:var(--relief)}
+body .landing-card{border-radius:50% 50% 30px 30px/44px 44px 30px 30px;border:0;padding-top:44px;box-shadow:var(--relief)}
+body .landing-gallery{gap:44px;padding:16px}
+body .landing-gallery img{border-radius:50% 50% 22px 22px/30% 30% 22px 22px;box-shadow:var(--relief)}
+body .landing-authority-grid>img{border-radius:999px 999px 26px 26px;box-shadow:var(--relief)}
+body .landing-testimonial-grid>img{border-radius:28px;box-shadow:var(--relief)}
+body :is(.landing-schedule,.landing-form){border-radius:44px}
+body .landing-form :is(input,select){border-radius:40px;padding-inline:20px}
+body .landing-cards{gap:46px;padding:0 16px}
+body .site-footer :is(.footer-brand,.footer-nav a,.footer-contact a,.footer-copy,.footer-copy span){color:#eadfcf}
+body .site-footer .footer-nav a:hover{color:#fff}
+@media(max-width:760px){
+ html body .article-content{border-radius:50% 50% 34px 34px/48px 48px 34px 34px!important;margin-inline:8px}
+ body .article-content h1{padding-top:44px}
+ body .landing-gallery{gap:40px}
+}
+
+/* Round video window in articles */
+html body .context-video.round{border-radius:50% 50% 44px 44px/90px 90px 44px 44px;padding-top:52px;border:0;box-shadow:var(--relief)}
+html body .context-video.round .video-frame{display:flex;flex-direction:column;align-items:center;gap:36px;aspect-ratio:auto;overflow:visible;padding:18px 0 14px;border:0;border-radius:0;background:none;box-shadow:none}
+html body .context-video.round .video-frame:before,html body .context-video.round .video-frame:after{content:none}
+html body .context-video.round :is(img,.orb){width:min(calc(100% - 40px),340px);height:auto;aspect-ratio:1;border-radius:50%;box-shadow:var(--relief)}
+html body .context-video.round .orb{display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#7d2a2a,#3a100f 78%)}
+html body .context-video.round .orb:before{content:"";width:0;height:0;margin-left:10px;border:34px solid transparent;border-right-width:0;border-left:56px solid #f7eee3}
+html body .context-video.round .video-play{position:static;display:inline-flex;flex-direction:row;gap:10px;width:auto;min-height:52px;padding:11px 30px;border-radius:40px;background:linear-gradient(115deg,#58121a,#892b2f);color:#fff;font:bold 20px/1.15 David,serif;text-shadow:none}
+html body .context-video.round .video-play span{width:auto;height:auto;padding:0;background:none;color:inherit;box-shadow:none}
+html body .context-video.round .video-play:after{content:"";position:absolute;inset:0}
+html body .context-video.round .video-frame:has(iframe){display:block;padding:0;aspect-ratio:16/9}
+html body .context-video.round iframe{border-radius:30px;box-shadow:var(--relief)}
+html body:not(.home-course) .site-header .nav-toggle{width:50px;height:50px;border-radius:50%}
+html body .context-video.round{margin-block:64px}
+html body .context-video.round .video-play{height:auto;min-width:0;margin:0}
+html body:not(.home-course) .site-header .nav-toggle{align-items:center;justify-content:center;padding:0}

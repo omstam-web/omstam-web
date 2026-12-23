@@ -16,11 +16,11 @@
 .works-head{text-align:center}
 .works-head p{margin:auto}
 .course-short .works-head h2:after{margin-inline:auto}
-.works-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.works-grid figure{margin:0;padding:10px 10px 12px;background:#fffaf3;border-radius:28px 6px 28px 6px;box-shadow:0 7px 20px #49261826;text-align:center;font:bold 19px David,serif}
-.works-grid img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:20px 4px 20px 4px;margin-bottom:9px}
-.letter{display:flex;align-items:center;justify-content:center;gap:4%;margin-top:42px}
-.letter img{width:min(32%,330px);height:auto;border-radius:24px 6px 24px 6px;box-shadow:0 7px 20px #49261833}
+.works-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 58px;padding:18px}
+.works-grid figure{margin:0;text-align:center;font:bold 19px David,serif}
+.works-grid img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--arch);box-shadow:var(--stone);margin-bottom:34px}
+.letter{display:flex;align-items:center;justify-content:center;gap:4%;margin-top:64px}
+.letter img{width:min(32%,330px);height:auto;border-radius:26px;box-shadow:var(--stone)}
 .letter blockquote{margin:0;max-width:25ch;font:bold clamp(23px,2.1vw,34px)/1.35 David,serif}
 .letter cite{display:block;margin-top:12px;font:16px Arial;color:#604732}
 .course-short .faq{margin-top:-3vw;border-radius:30% 70% 0 0/2vw 4vw 0 0}
@@ -38,7 +38,7 @@
  .learn-grid>div+div{margin-top:32px}
  .course-short .learn,.course-short .faq{padding:40px 6% 50px}
  .course-short .works{padding:44px 6% 50px}
- .works-grid{grid-template-columns:1fr;gap:18px}
+ .works-grid{grid-template-columns:1fr;gap:34px}
  .letter{display:block;text-align:center}
  .letter img{width:75%;margin-bottom:20px}
  .letter blockquote{margin:auto}
@@ -47,8 +47,8 @@
 .course-short .closing-section h2{font-size:clamp(34px,3vw,54px);max-width:16ch;margin-inline:auto}
 
 /* Graduates photo: landscape frame, nobody cropped */
-.course-short .doorway{height:auto;aspect-ratio:1168/880;bottom:auto;top:50%;transform:translateY(-56%);border-radius:28px 6px 28px 6px;box-shadow:0 0 0 10px #ece0ce,0 0 0 11px #a88d7055,0 12px 26px #4b301c33}
-.course-short .doorway img{transform:none;object-position:center}
+.course-short .doorway{height:auto;aspect-ratio:1168/985;background:#fbe9d2;bottom:auto;top:50%;transform:translateY(-56%);border-radius:50% 50% 24px 24px/24% 24% 24px 24px;box-shadow:var(--stone)}
+.course-short .doorway img{transform:none;object-fit:contain;object-position:bottom;mask-image:linear-gradient(transparent 16%,#000 21%)}
 @media(max-width:760px){.course-short .doorway{top:auto;transform:none;width:calc(100% - 20px);margin:35px auto 22px}}
 .course-short .video-layout .caption{margin:16px 3% 3vw 12%}
 @media(max-width:1050px){.course-short .video-layout .caption{margin:12px 4% 24px}}

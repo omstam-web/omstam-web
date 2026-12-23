@@ -11,13 +11,13 @@
 .kids{padding:5vw 7%;background:linear-gradient(110deg,#d9c3aa,#eee1d6 60%)}
 .kids-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:6%;align-items:center;direction:rtl}
 .kids-layout>div{order:-1}
-.kids-poster img{display:block;width:100%;max-width:470px;height:auto;margin:auto;border-radius:28px 6px 28px 6px;box-shadow:0 12px 30px #49261833}
+.kids-poster img{display:block;width:100%;max-width:470px;height:auto;margin:auto;border-radius:26px;box-shadow:var(--stone)}
 .kids .benefits-list{margin:18px 0 26px}
 .kids h2{font-size:clamp(34px,3.3vw,60px)}
 .lectures-page .group-course h2{font-size:clamp(32px,2.9vw,52px)}
 .organizer{font-size:21px;color:var(--wine)}
 .lecture-videos{padding:4.5vw 7% 7vw;background:#f4e9dc}
-.lecture-videos iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:20px 4px 20px 4px;margin-bottom:9px;background:#241712}
+.lecture-videos iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:30px;box-shadow:var(--stone);margin-bottom:34px;background:#241712}
 .lectures-page .all-films{max-width:none;margin:30px 0 0;text-align:center}
 .yt-link{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:inherit;font:bold 21px/1.2 David,serif;text-decoration:none}
 .yt-link svg{width:42px;height:30px;flex:none}

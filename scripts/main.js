@@ -15,7 +15,7 @@ if (year) year.textContent = new Date().getFullYear();
 const onHome = document.body.classList.contains('home-course');
 const skin = document.createElement('link');
 skin.rel='stylesheet';
-skin.href='/assets/atelier-01/site.css?v=4';
+skin.href='/assets/atelier-01/site.css?v=5';
 document.head.append(skin);
 const menu=document.querySelector('.site-header .main-nav');
 if(menu && !onHome){
@@ -37,7 +37,7 @@ const articleTitle = document.querySelector('.article-content h1');
 if (articleTitle) {
   const cover = document.querySelector('meta[property="og:image"]')?.content;
   // Use only existing editorial images hosted with the site. Ignore imported emoji and external thumbnails.
-  const coverPath = cover?.match(/^https:\/\/omstam\.com(\/assets\/img\/articles\/[^?#]+\.(?:webp|jpe?g|png))(?:[?#].*)?$/i)?.[1];
+  const coverPath = cover?.match(/^https:\/\/omstam\.com(\/assets\/img\/[^?#]+\.(?:webp|jpe?g|png))(?:[?#].*)?$/i)?.[1];
   if (coverPath) {
     const coverUrl = new URL(coverPath, window.location.origin);
     articleTitle.style.setProperty('--story-image', `url(${JSON.stringify(coverUrl.pathname)})`);
