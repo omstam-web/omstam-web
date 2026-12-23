@@ -9,7 +9,8 @@
   <meta property="og:image" content="https://omstam.com/assets/img/hero/rav-escribiendo-sefer-torah.jpg">
   <link rel="preload" as="image" href="/assets/atelier-01/rav-reading.jpg" fetchpriority="high">
   <link rel="stylesheet" href="/assets/atelier-01/home.css?v=3">
-  <link rel="stylesheet" href="/assets/atelier-01/course.css?v=5"></head><body class="home-course course-short">
+  <link rel="stylesheet" href="/assets/atelier-01/course.css?v=6"><script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"כתיבת ספר תורה בכתב ספרדי — כך נוצרת כל אות | הרב יוחאי אוחיון","description":"הרב יוחאי אוחיון, ראש מכון אמנות הסת״ם, כותב ספר תורה בכתב ספרדי.","thumbnailUrl":"https://omstam.com/assets/img/hero/rav-escribiendo-sefer-torah.jpg","uploadDate":"2026-09-21T15:47:27-07:00","duration":"PT3M2S","embedUrl":"https://www.youtube.com/embed/eaKW7w7vsoE"}</script>
+</head><body class="home-course course-short">
   <header class="site-header" id="top">
     <div class="wrap header-inner">
       <a href="/" class="brand" aria-label="מכון אמנות הסת״ם - לדף הבית">
@@ -45,6 +46,38 @@
       <div class="trust-item"><strong>ציוד מלא</strong><span>וקולמוס מהודר במתנה</span></div>
       <div class="trust-item"><strong>בני ברק</strong><span>קבוצות בשעות הערב</span></div>
     </div></section>
+
+    <section class="video-section" id="video" aria-labelledby="video-title">
+      <div class="wrap video-layout">
+        <div class="video-copy">
+          <p class="eyebrow">הכתיבה מקרוב</p>
+          <h2 id="video-title">כך נכתב ספר תורה בכתב ספרדי</h2>
+          <p>הרב יוחאי אוחיון כותב בספר תורה. שים לב לתנועת היד, לקצב ולאחידות של האותיות. את הדרך הזו לומדים בקורס, צעד אחר צעד.</p>
+        </div>
+        <p class="caption">כתיבת ספר תורה בידי הרב יוחאי אוחיון · שלוש דקות · <a href="https://www.youtube.com/watch?v=eaKW7w7vsoE" target="_blank" rel="noopener">לצפייה ביוטיוב</a></p>
+        <figure class="film">
+          <a class="film-cover" href="https://www.youtube.com/watch?v=eaKW7w7vsoE" target="_blank" rel="noopener" aria-label="הפעלת סרטון: הרב יוחאי אוחיון כותב ספר תורה">
+            <img src="/assets/img/hero/rav-escribiendo-sefer-torah.webp" width="1536" height="1318" loading="lazy" alt="הרב יוחאי אוחיון כותב בספר תורה">
+            <span class="play" aria-hidden="true">▶</span>
+          </a>
+        </figure>
+        <script>
+          document.querySelector('.film-cover').addEventListener('click', event => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+            event.preventDefault();
+            const cover = event.currentTarget, player = document.createElement('iframe');
+            player.title = 'הרב יוחאי אוחיון כותב ספר תורה בכתב ספרדי';
+            player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+            player.allowFullscreen = true;
+            player.referrerPolicy = 'strict-origin-when-cross-origin';
+            player.src = 'https://www.youtube-nocookie.com/embed/eaKW7w7vsoE?autoplay=1&rel=0&start=5';
+            cover.closest('figure').classList.add('playing');
+            cover.replaceWith(player);
+            player.focus();
+          });
+        </script>
+      </div>
+    </section>
 
     <section class="video-section learn" aria-labelledby="learn-title"><div class="learn-grid">
       <div>

@@ -50,3 +50,6 @@
 .course-short .doorway{height:auto;aspect-ratio:1168/880;bottom:auto;top:50%;transform:translateY(-56%);border-radius:28px 6px 28px 6px;box-shadow:0 0 0 10px #ece0ce,0 0 0 11px #a88d7055,0 12px 26px #4b301c33}
 .course-short .doorway img{transform:none;object-position:center}
 @media(max-width:760px){.course-short .doorway{top:auto;transform:none;width:calc(100% - 20px);margin:35px auto 22px}}
+.course-short .video-layout .caption{margin:16px 3% 3vw 12%}
+@media(max-width:1050px){.course-short .video-layout .caption{margin:12px 4% 24px}}
+@media(max-width:760px){.course-short .video-layout .caption{margin:4px 6% 18px}}
