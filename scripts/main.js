@@ -12,6 +12,53 @@ document.head.appendChild(analyticsScript);
 const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();
 
+const onHome = document.body.classList.contains('home-course');
+const skin = document.createElement('link');
+skin.rel='stylesheet';
+skin.href='/assets/atelier-01/site.css?v=2';
+document.head.append(skin);
+const menu=document.querySelector('.site-header .main-nav');
+if(menu && !onHome){
+ menu.id='mainNav';
+ menu.innerHTML='<a href="/קורס-כתיבת-סתם-ספרדי/">קורס כתיבת סת״ם</a><a href="/שיפור-כתב-והשתלמויות/">שיפור והשתלמויות</a><a href="/מאמרים/">מאמרים</a><a href="/צורות-האותיות-בכתב-הספרדי/">צורות האותיות</a><a href="/הרצאות-סדנאות-וצפייה/">הרצאות וסרטונים</a><a href="/#evening-class">פרטים והרשמה</a>';
+ const brand=document.querySelector('.site-header .brand');
+ if(brand){brand.textContent='מכון אמנות הסת״ם';brand.href='/'}
+ if(!document.getElementById('navToggle'))menu.insertAdjacentHTML('beforebegin','<button type="button" class="nav-toggle" id="navToggle" aria-label="תפריט" aria-expanded="false"><span></span><span></span><span></span></button>');
+ document.getElementById('navToggle').setAttribute('aria-controls','mainNav');
+}
+document.querySelectorAll('a[href$="../index.html#courses"]').forEach(a=>a.href='/#course');
+document.querySelectorAll('a[href$="../index.html#about"]').forEach(a=>a.href='/#method');
+document.querySelector('.course-hero-points')?.insertAdjacentHTML('afterend','<a class="btn join-course" href="mailto:Y0548431060@gmail.com?subject=פרטים%20והרשמה%20לקורס">פרטים והרשמה במייל</a>');
+const story=document.querySelector('.article-content h1');
+if(story){
+ const title=story.textContent;
+ const picture=/תורה|היסטורי|מגיל|עתיק|תעלומ|מסורת/.test(title)?'ancient-manuscript':/לימוד|קורס|סופר|קשר|מכון/.test(title)?'teaching-live':/דיו|קולמוס|כתב|כתיב|תיקון/.test(title)?'writing-detail':'research-manuscript';
+ story.style.setProperty('--story-image','url("/assets/img/site/'+picture+'.webp")');
+}
+if(!onHome)document.querySelector('footer')?.insertAdjacentHTML('afterbegin','<button class="weekly-open" type="button">הצטרפות למאמר השבועי</button>');
+const mailBox=document.createElement('dialog');
+mailBox.className='write-mail';
+mailBox.setAttribute('aria-labelledby','write-title');
+mailBox.innerHTML='<form method="dialog"><button aria-label="סגירה">×</button></form><h2 id="write-title">כתבו למכון</h2><p>איך תרצו לשלוח את ההודעה?</p><a class="gmail-compose" target="_blank" rel="noopener">כתיבה בג׳ימייל</a><a class="local-compose">פתיחה בתוכנת הדואר</a><input readonly dir="ltr" aria-label="כתובת המייל של המכון"><button type="button" class="copy-address" aria-live="polite">העתקת הכתובת</button>';
+document.body.append(mailBox);
+const addressField=mailBox.querySelector('input'),copyMail=mailBox.querySelector('.copy-address');
+document.addEventListener('click',e=>{
+ const link=e.target.closest('a[href^="mailto:"]');
+ if(!link || mailBox.contains(link) || !mailBox.showModal || e.ctrlKey || e.metaKey)return;
+ e.preventDefault();
+ const mail=new URL(link.href);
+ addressField.value=decodeURIComponent(mail.pathname);
+ copyMail.textContent='העתקת הכתובת';
+ mailBox.querySelector('.gmail-compose').href='https://mail.google.com/mail/?'+new URLSearchParams({view:'cm',fs:'1',to:addressField.value,su:mail.searchParams.get('subject')||'',body:mail.searchParams.get('body')||''});
+ mailBox.querySelector('.local-compose').href=link.href;
+ mailBox.showModal();
+});
+copyMail.onclick=async()=>{
+ try{await navigator.clipboard.writeText(addressField.value);copyMail.textContent='הכתובת הועתקה'}
+ catch{addressField.select();copyMail.textContent='הכתובת מסומנת להעתקה'}
+};
+mailBox.onclick=e=>{if(e.target===mailBox){const r=mailBox.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)mailBox.close()}};
+
 const navToggle = document.getElementById('navToggle');
 const mainNav = document.getElementById('mainNav');
 if (navToggle && mainNav) {
@@ -36,14 +83,21 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.15 });
 revealEls.forEach(el => observer.observe(el));
 
+function safeStore(key) {
+  return {
+    getItem(k){try{return window[key].getItem(k)}catch{return null}},
+    setItem(k,v){try{window[key].setItem(k,v)}catch{}}
+  };
+}
+const localStore=safeStore('localStorage'),sessionStore=safeStore('sessionStorage');
 const campaignParams = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'gbraid', 'wbraid'];
 const currentParams = new URLSearchParams(window.location.search);
 const campaignData = {};
 campaignParams.forEach((key) => {
-  const value = currentParams.get(key) || sessionStorage.getItem(`omstam_${key}`) || '';
+  const value = currentParams.get(key) || sessionStore.getItem(`omstam_${key}`) || '';
   if (value) {
     campaignData[key] = value;
-    sessionStorage.setItem(`omstam_${key}`, value);
+    sessionStore.setItem(`omstam_${key}`, value);
   }
 });
 
@@ -56,6 +110,7 @@ function trackEvent(name, parameters = {}) {
 
 /* A single, persistent contact path on every page.
    The phone number stays visible; WhatsApp remains an understated icon. */
+if (!onHome) {
 const contactDockStyles = document.createElement('link');
 contactDockStyles.rel = 'stylesheet';
 contactDockStyles.href = '/styles/contact-dock.css?v=20260728c';
@@ -82,11 +137,12 @@ contactDock.innerHTML = `
   </div>`;
 document.body.appendChild(contactDock);
 document.body.classList.add('has-site-contact-dock');
+}
 
 const contactLinks = document.querySelectorAll('a[href*="wa.me"], a[href^="tel:"], a[href^="mailto:"]');
 
 contactLinks.forEach((link) => {
-  if (link.href.includes('wa.me')) {
+  if (!onHome && link.href.includes('wa.me')) {
     const originalLabel = link.textContent.trim();
     link.classList.add('whatsapp-icon-link');
     link.setAttribute('aria-label', originalLabel || 'שליחת הודעה בוואטסאפ');
@@ -143,6 +199,7 @@ document.querySelectorAll('form[data-campaign-form]').forEach((form) => {
 
 document.querySelectorAll('.video-frame[data-youtube-id]').forEach(frame => {
   const play = frame.querySelector('.video-play');
+  if (!play) return;
   play.addEventListener('click', () => {
     const id = frame.dataset.youtubeId;
     const iframe = document.createElement('iframe');
@@ -197,9 +254,9 @@ if (contactForm) {
   const SUBSCRIBED_KEY = 'omstam_newsletter_subscribed';
   const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
-  if (localStorage.getItem(SUBSCRIBED_KEY) === '1') return;
-  const dismissedAt = Number(localStorage.getItem(DISMISSED_KEY) || 0);
-  if (Date.now() - dismissedAt < WEEK_MS) return;
+  const subscribed = localStore.getItem(SUBSCRIBED_KEY) === '1';
+  const dismissedAt = Number(localStore.getItem(DISMISSED_KEY) || 0);
+  const quiet = subscribed || Date.now() - dismissedAt < WEEK_MS;
 
   const styles = document.createElement('style');
   styles.textContent = `
@@ -258,10 +315,10 @@ if (contactForm) {
   const close = (remember = true) => {
     modal.hidden = true;
     document.body.classList.remove('newsletter-open');
-    if (remember) localStorage.setItem(DISMISSED_KEY, String(Date.now()));
+    if (remember) localStore.setItem(DISMISSED_KEY, String(Date.now()));
   };
   const show = () => {
-    if (shown) return;
+    if (shown || quiet || document.querySelector("dialog[open],.main-nav.open") || document.activeElement?.matches("input,textarea,select")) return;
     shown = true;
     modal.hidden = false;
     document.body.classList.add('newsletter-open');
@@ -277,6 +334,13 @@ if (contactForm) {
     if (event.key === 'Escape' && !modal.hidden) close(true);
   });
 
+  document.querySelectorAll('.weekly-open').forEach(btn=>btn.addEventListener('click',()=>{
+    if (localStore.getItem(SUBSCRIBED_KEY)==='1') {btn.textContent='בקשת ההצטרפות כבר התקבלה';return}
+    shown=true;
+    modal.hidden=false;
+    document.body.classList.add('newsletter-open');
+    closeButton.focus();
+  }));
   const timer = window.setTimeout(show, 12000);
   const onScroll = () => {
     const scrollable = document.documentElement.scrollHeight - window.innerHeight;
@@ -297,9 +361,9 @@ if (contactForm) {
       const response = await fetch('/contact-handler.php', { method: 'POST', body: new FormData(form) });
       const data = await response.json();
       if (!response.ok || !data.ok) throw new Error(data.error || 'signup_failed');
-      localStorage.setItem(SUBSCRIBED_KEY, '1');
+      localStore.setItem(SUBSCRIBED_KEY, '1');
       status.classList.add('ok');
-      status.textContent = 'נרשמת בהצלחה — המאמר החדש בדרך אליך.';
+      status.textContent = 'בקשת ההצטרפות למאמר השבועי התקבלה.';
       trackEvent('newsletter_signup', { page_path: window.location.pathname });
       trackEvent('generate_lead', { form_name: 'newsletter', page_path: window.location.pathname });
       window.setTimeout(() => close(false), 2600);
