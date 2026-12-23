@@ -15,7 +15,7 @@ if (year) year.textContent = new Date().getFullYear();
 const onHome = document.body.classList.contains('home-course');
 const skin = document.createElement('link');
 skin.rel='stylesheet';
-skin.href='/assets/atelier-01/site.css?v=2';
+skin.href='/assets/atelier-01/site.css?v=3';
 document.head.append(skin);
 const menu=document.querySelector('.site-header .main-nav');
 if(menu && !onHome){
@@ -25,15 +25,30 @@ if(menu && !onHome){
  if(brand){brand.textContent='מכון אמנות הסת״ם';brand.href='/'}
  if(!document.getElementById('navToggle'))menu.insertAdjacentHTML('beforebegin','<button type="button" class="nav-toggle" id="navToggle" aria-label="תפריט" aria-expanded="false"><span></span><span></span><span></span></button>');
  document.getElementById('navToggle').setAttribute('aria-controls','mainNav');
+ menu.setAttribute('aria-label', 'ניווט ראשי');
+ const currentPage = window.location.pathname.replace(/index\.html$/, '');
+ [...menu.querySelectorAll('a')].find(link => !link.hash && link.pathname === currentPage)
+   ?.setAttribute('aria-current', 'page');
 }
 document.querySelectorAll('a[href$="../index.html#courses"]').forEach(a=>a.href='/#course');
 document.querySelectorAll('a[href$="../index.html#about"]').forEach(a=>a.href='/#method');
 document.querySelector('.course-hero-points')?.insertAdjacentHTML('afterend','<a class="btn join-course" href="mailto:Y0548431060@gmail.com?subject=פרטים%20והרשמה%20לקורס">פרטים והרשמה במייל</a>');
-const story=document.querySelector('.article-content h1');
-if(story){
- const title=story.textContent;
- const picture=/תורה|היסטורי|מגיל|עתיק|תעלומ|מסורת/.test(title)?'ancient-manuscript':/לימוד|קורס|סופר|קשר|מכון/.test(title)?'teaching-live':/דיו|קולמוס|כתב|כתיב|תיקון/.test(title)?'writing-detail':'research-manuscript';
- story.style.setProperty('--story-image','url("/assets/img/site/'+picture+'.webp")');
+const articleTitle = document.querySelector('.article-content h1');
+if (articleTitle) {
+  const cover = document.querySelector('meta[property="og:image"]')?.content;
+  // Use only existing editorial images hosted with the site. Ignore imported emoji and external thumbnails.
+  const coverPath = cover?.match(/^https:\/\/omstam\.com(\/assets\/img\/articles\/[^?#]+\.(?:webp|jpe?g|png))(?:[?#].*)?$/i)?.[1];
+  if (coverPath) {
+    const coverUrl = new URL(coverPath, window.location.origin);
+    articleTitle.style.setProperty('--story-image', `url(${JSON.stringify(coverUrl.pathname)})`);
+  } else {
+    const title = articleTitle.textContent;
+    const picture = /תורה|היסטורי|מגיל|עתיק|תעלומ|מסורת/.test(title) ? 'ancient-manuscript'
+      : /לימוד|קורס|סופר|קשר|מכון/.test(title) ? 'teaching-live'
+      : /דיו|קולמוס|כתב|כתיב|תיקון/.test(title) ? 'writing-detail'
+      : 'research-manuscript';
+    articleTitle.style.setProperty('--story-image', `url("/assets/img/site/${picture}.webp")`);
+  }
 }
 if(!onHome)document.querySelector('footer')?.insertAdjacentHTML('afterbegin','<button class="weekly-open" type="button">הצטרפות למאמר השבועי</button>');
 const mailBox=document.createElement('dialog');

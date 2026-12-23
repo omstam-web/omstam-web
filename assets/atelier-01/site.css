@@ -87,3 +87,56 @@ body:not(.home-course) .article-content h1{background-size:100% 100%,auto 132%}
  body .course-hero{padding-bottom:210px}
  body .course-hero-shade{background:linear-gradient(#faf2e7 calc(100% - 250px),transparent calc(100% - 162px))}
 }
+
+
+/* Carry the home page's photography, rounded edges and burgundy accents into content pages. */
+body:not(.home-course) .site-header .main-nav a[aria-current="page"] {
+  box-shadow: inset 0 -3px var(--wine);
+}
+body:not(.home-course) .site-header .nav-toggle {
+  border: 1px solid #86624470;
+  border-radius: 18px 5px;
+  background: #fffaf3;
+}
+body:not(.home-course) .site-header .main-nav.open a {
+  display: grid;
+  align-content: center;
+  min-height: 44px;
+}
+body:not(.home-course) .site-header .main-nav.open {
+  border-radius: 0 0 30px 12px;
+  box-shadow: 0 12px 25px #38250829;
+}
+body:not(.home-course) .article-content h1 {
+  background-size: 100% 100%, auto 100%;
+}
+body:not(.home-course) .article-content {
+  border-radius: 28px 8px 30px 10px;
+}
+body:not(.home-course) :is(.extracted-figure img, .article-hero-image img, .writing-result, .article-index-card) {
+  border-radius: 28px 8px 28px 8px;
+}
+body:not(.home-course) .improvement-hero {
+  --story-image: url(/assets/atelier-01/lesson-live.webp);
+}
+body:not(.home-course) .landing-points span:first-child {
+  border: 2px solid var(--wine);
+  color: var(--wine);
+  font-weight: 800;
+}
+body:not(.home-course) :is(.page-footer, .landing-footer) {
+  background: #321b18;
+  color: #fff6ec;
+}
+body:not(.home-course) :is(.page-footer, .landing-footer) a {
+  color: inherit;
+}
+@media (max-width: 760px) {
+  body:not(.home-course) :is(.article-content h1, .archive-hero) {
+    background-image: linear-gradient(#f6efe9 0 12%, transparent 36%), var(--story-image);
+    background-size: 100% 155px, auto 155px;
+    background-position: bottom, center bottom;
+    background-repeat: no-repeat;
+    background-color: #f6efe9;
+  }
+}
