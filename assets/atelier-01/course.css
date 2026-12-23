@@ -1,5 +1,5 @@
 /* Course details page: extends home.css */
-.course-short .hero:before{background:url(lesson-group.webp) left bottom/auto 92% no-repeat;mask-image:none}
+.course-short .hero:before{inset:0 auto 0 0;width:62%;background:url(rav-reading.jpg) center/cover no-repeat;mask-image:linear-gradient(to right,#000 68%,transparent);mask-composite:add}
 .course-short .hero:after{display:none}
 .course-short .hero{background:linear-gradient(110deg,#d9c3aa,#eee1d6 55%)}
 .course-short h1{font-size:clamp(42px,4.5vw,92px);line-height:1.05}
@@ -30,7 +30,7 @@
 .course-short summary::marker{color:var(--wine)}
 @media(max-width:760px){
  .course-short .hero{padding-bottom:80vw}
- .course-short .hero:before{height:78vw;background-size:auto 100%;background-position:center bottom}
+ .course-short .hero:before{inset:auto 0 0;width:100%;height:78vw;background-size:cover;background-position:center bottom;mask-image:linear-gradient(transparent,#000 16%)}
  .course-short h1{font-size:clamp(40px,11vw,68px)}
  .course-short .facts .trust-grid{grid-template-columns:1fr 1fr;row-gap:20px}
  .course-short .trust-item:nth-child(3){border:0}
@@ -45,3 +45,8 @@
 }
 .course-short .institute .evening-section{border-top:0;margin-top:0;padding-top:0}
 .course-short .closing-section h2{font-size:clamp(34px,3vw,54px);max-width:16ch;margin-inline:auto}
+
+/* Graduates photo: landscape frame, nobody cropped */
+.course-short .doorway{height:auto;aspect-ratio:1168/880;bottom:auto;top:50%;transform:translateY(-56%);border-radius:28px 6px 28px 6px;box-shadow:0 0 0 10px #ece0ce,0 0 0 11px #a88d7055,0 12px 26px #4b301c33}
+.course-short .doorway img{transform:none;object-position:center}
+@media(max-width:760px){.course-short .doorway{top:auto;transform:none;width:calc(100% - 20px);margin:35px auto 22px}}
