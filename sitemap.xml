@@ -2,7 +2,7 @@
 <!-- deploy-refresh: 2026-08-23T22:42+03:00 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://omstam.com/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-<url><loc>https://omstam.com/מאמרים/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://omstam.com/מאמרים/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://omstam.com/כתיבת-ראשי-העמודים-ביה-שמו/</loc><lastmod>2026-10-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://omstam.com/הרצועות-והקשירה-הכול-תלוי-בקשר/</loc><lastmod>2026-09-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://omstam.com/הדרכה-להכנסת-פרשיות-לתפילין/</loc><lastmod>2026-09-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -10,7 +10,7 @@
 <url><loc>https://omstam.com/תעלומת-כתב-מור-וקציעה/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://omstam.com/כתב-מור-וקציעה-היעבץ/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://omstam.com/קורס-כתיבת-סתם-ספרדי/</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-<url><loc>https://omstam.com/שיפור-כתב-והשתלמויות/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+<url><loc>https://omstam.com/שיפור-כתב-והשתלמויות/</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
 <url><loc>https://omstam.com/צורות-האותיות-בכתב-הספרדי/</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://omstam.com/הרצאות-סדנאות-וצפייה/</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://omstam.com/עשיית-התגים-לסתם/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
