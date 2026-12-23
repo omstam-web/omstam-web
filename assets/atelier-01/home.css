@@ -369,3 +369,37 @@ footer{background:url(paper.webp) center/cover}
  .hero-copy .six{margin-bottom:9px;font-size:20px}
 }
 
+/* Contact: phone leads, mail second, WhatsApp stays understated */
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:11px 24px;border:2px solid var(--wine);border-radius:24px 6px 24px 6px;background:linear-gradient(115deg,#58121a,#892b2f);color:#fff;font:bold 21px/1.15 David,serif;text-decoration:none;cursor:pointer;box-shadow:0 5px 13px #4a1d172d}
+.cta svg{width:25px;height:25px;fill:currentColor;flex:none}
+.cta:hover{color:#fff}
+.wa-small{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:6px 15px;border:1px solid #b59a86;border-radius:18px 5px 18px 5px;background:#fffaf3;color:#5b4a3e;font:bold 17px/1.15 David,serif;text-decoration:none;cursor:pointer;transition:transform .25s ease,border-color .25s ease}
+.wa-small svg{width:18px;height:18px;fill:currentColor;flex:none}
+.wa-small:hover{color:var(--wine);border-color:var(--wine)}
+@media(prefers-reduced-motion:no-preference){.wa-small:hover{transform:translateY(-2px)}.wa-small:active{transform:none}}
+.lead-form>.cta{grid-column:1/-1;justify-self:center;min-width:240px}
+.lead-form>.wa-small{grid-column:1/-1;justify-self:center}
+.hero .contacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:430px}
+.hero .contacts .cta{padding:10px 4px;font-size:18px;white-space:nowrap}
+.cta-line{background:#fffaf3;color:var(--wine);box-shadow:none}
+.cta-line:hover{background:#f5e6d8;color:var(--wine)}
+.trust-grid{grid-template-columns:repeat(2,1fr);row-gap:20px}
+.trust-item:nth-child(odd){border-inline-start:0}
+.lead-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:560px;margin:22px auto 0;text-align:right}
+.lead-form label{font-weight:bold;font-size:17px}
+.lead-form input{display:block;width:100%;margin-top:5px;padding:12px 14px;border:1px solid #936547;border-radius:16px 5px;background:#fffcf7;color:#251b17;font:18px Arial;text-align:right}
+.lead-form p,.lead-call{grid-column:1/-1;font-size:16px;text-align:center}
+.closing-section .lead-call{margin-top:10px}
+.home-course .nav-toggle{display:none}
+@media(max-width:760px){
+ .home-course .site-header .header-inner{justify-content:space-between;flex-wrap:nowrap;padding:10px 5%}
+ .home-course .nav-toggle{display:grid;place-content:center;gap:6px;width:48px;height:44px;border:1px solid #86624470;border-radius:18px 5px;background:#fffaf3;cursor:pointer}
+ .home-course .nav-toggle span{display:block;width:25px;height:2px;background:#361b15}
+ .home-course .site-header{position:relative;z-index:80}
+ .home-course .site-header .main-nav{display:none}
+ .home-course .site-header .main-nav.open{display:grid;grid-template-columns:1fr 1fr;gap:9px;position:absolute;top:100%;left:0;right:0;padding:15px 5%;background:#f7eee4;border-radius:0 0 30px 12px;box-shadow:0 12px 25px #38250829;text-align:center}
+ .home-course .site-header .main-nav a{display:grid;align-content:center;min-height:46px}
+ .hero .contacts{gap:8px}
+ .hero .contacts .cta{font-size:16px}
+ .lead-form{grid-template-columns:1fr}
+}

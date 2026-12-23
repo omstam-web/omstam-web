@@ -45,8 +45,6 @@ body .newsletter-modal{z-index:11000}
  body:not(.home-course) .site-header .main-nav.open{display:grid;grid-template-columns:1fr 1fr;position:fixed;top:72px;left:0;right:0;padding:15px;background:#f7eee4;transform:none;z-index:80;text-align:center}
 }
 @media(max-width:760px){
- body.home-course .site-header .main-nav{display:grid;grid-template-columns:repeat(3,1fr);width:100%;text-align:center}
- body.home-course .site-header .main-nav a{display:grid;align-content:center;padding:6px 3px;min-height:42px;font-size:clamp(15px,3.8vw,18px)}
  body .article-content h1,body .archive-hero{padding:28px 6% 142px;background:linear-gradient(#f6efe9 0%,#f6efe9 calc(100% - 146px),transparent calc(100% - 106px)),var(--story-image) center 45%/cover}
  body .article-content>:not(h1){margin-inline:6%}
  body :is(.letters-hero,.page-hero:not(.lectures-hero))>.wrap{padding-left:0}
@@ -139,4 +137,30 @@ body:not(.home-course) :is(.page-footer, .landing-footer) a {
     background-repeat: no-repeat;
     background-color: #f6efe9;
   }
+}
+
+/* On the home page the contact bar is for phones only; the hero carries the buttons on wide screens */
+body .site-contact-dock__wa-label{display:none}
+@media(min-width:761px){
+ body.home-course .site-contact-dock{display:none}
+ body.home-course.has-site-contact-dock{padding-bottom:0}
+}
+
+/* Calm motion: a quill stroke that draws once, and buttons that answer the hand */
+body :is(.home-course :is(h1,h2),.article-content h1,.archive-hero h1,.page-hero h1):after,body.home-course :is(h1,h2):after{background:linear-gradient(var(--wine),var(--wine)) right/100% 100% no-repeat}
+@media(prefers-reduced-motion:no-preference){
+ h2:after{transition:background-size 1.2s cubic-bezier(.45,.05,.3,1) .15s}
+ .home-course .ink-wait:after{background-size:0 100%!important}
+ :is(.home-course,.article-content,.archive-hero,.page-hero) h1:after{animation:quill-stroke 1.3s cubic-bezier(.45,.05,.3,1) .3s backwards}
+ @keyframes quill-stroke{from{background-size:0 100%}}
+ :is(.cta,.brush,.evening-copy .text-link,.weekly-open,.btn,.site-unified-button,.main-nav a){transition:transform .35s cubic-bezier(.2,.7,.3,1),box-shadow .35s,background-color .25s,color .25s!important}
+ :is(.cta,.brush,.evening-copy .text-link,.weekly-open,.btn,.site-unified-button):hover{transform:translateY(-3px)!important;box-shadow:0 10px 20px #4a1d1733}
+ .main-nav a:hover{transform:translateY(-2px)}
+ :is(.cta,.brush,.evening-copy .text-link,.weekly-open,.btn,.site-unified-button,.main-nav a):active{transform:scale(.97)!important;transition-duration:.1s!important}
+ :is(.brush,.evening-copy .text-link):after{transition:transform .35s cubic-bezier(.2,.7,.3,1)}
+ :is(.brush,.evening-copy .text-link):hover:after{transform:translateX(-6px)}
+ .cta svg{transition:transform .35s}
+ .cta:hover svg{transform:rotate(-8deg) scale(1.08)}
+ .hero .cta:first-child{animation:invite 1.5s ease-in-out 1.7s 2}
+ @keyframes invite{50%{transform:translateY(-4px);box-shadow:0 11px 20px #4a1d1738}}
 }

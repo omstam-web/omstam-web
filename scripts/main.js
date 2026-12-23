@@ -15,7 +15,7 @@ if (year) year.textContent = new Date().getFullYear();
 const onHome = document.body.classList.contains('home-course');
 const skin = document.createElement('link');
 skin.rel='stylesheet';
-skin.href='/assets/atelier-01/site.css?v=3';
+skin.href='/assets/atelier-01/site.css?v=4';
 document.head.append(skin);
 const menu=document.querySelector('.site-header .main-nav');
 if(menu && !onHome){
@@ -125,7 +125,7 @@ function trackEvent(name, parameters = {}) {
 
 /* A single, persistent contact path on every page.
    The phone number stays visible; WhatsApp remains an understated icon. */
-if (!onHome) {
+{
 const contactDockStyles = document.createElement('link');
 contactDockStyles.rel = 'stylesheet';
 contactDockStyles.href = '/styles/contact-dock.css?v=20260728c';
@@ -148,6 +148,7 @@ contactDock.innerHTML = `
     </a>
     <a class="site-contact-dock__whatsapp" href="https://wa.me/972534177677" aria-label="שליחת הודעה בוואטסאפ" title="שליחת הודעה בוואטסאפ">
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 4.5A11.4 11.4 0 0 0 6.2 21.66L4.7 27.5l5.98-1.45A11.4 11.4 0 1 0 16.04 4.5Zm0 20.73c-1.8 0-3.55-.52-5.05-1.5l-.36-.22-3.55.86.9-3.45-.24-.36A9.29 9.29 0 1 1 16.04 25.23Zm5.1-6.96c-.28-.14-1.66-.82-1.91-.91-.26-.1-.45-.14-.64.14-.18.28-.72.91-.88 1.1-.16.18-.33.2-.61.07-.28-.14-1.18-.44-2.25-1.39a8.43 8.43 0 0 1-1.56-1.94c-.16-.28-.02-.43.12-.57.13-.13.28-.33.42-.49.14-.16.19-.28.28-.47.09-.18.05-.35-.02-.49-.07-.14-.63-1.54-.87-2.1-.23-.55-.47-.48-.64-.49h-.54c-.19 0-.49.07-.75.35-.26.28-.98.96-.98 2.34 0 1.38 1 2.71 1.14 2.9.14.18 1.97 3 4.77 4.21.67.29 1.19.46 1.59.59.67.21 1.27.18 1.75.11.53-.08 1.66-.68 1.89-1.34.23-.65.23-1.21.16-1.33-.07-.12-.25-.19-.53-.33Z"/></svg>
+      <span class="site-contact-dock__wa-label">וואטסאפ</span>
     </a>
   </div>`;
 document.body.appendChild(contactDock);
@@ -356,16 +357,16 @@ if (contactForm) {
     document.body.classList.add('newsletter-open');
     closeButton.focus();
   }));
-  const timer = window.setTimeout(show, 12000);
-  const onScroll = () => {
-    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-    if (scrollable > 0 && window.scrollY / scrollable >= .25) {
-      window.clearTimeout(timer);
-      window.removeEventListener('scroll', onScroll);
+  /* The invitation opens by itself only after an article has been read to its end. */
+  const articleEnd = document.querySelector('.article-content ~ .related-articles, .article-content ~ .article-cta');
+  if (articleEnd) {
+    const endObserver = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      endObserver.disconnect();
       show();
-    }
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
+    }, { threshold: 0.4 });
+    endObserver.observe(articleEnd);
+  }
 
   form.addEventListener('submit', async event => {
     event.preventDefault();
@@ -388,5 +389,44 @@ if (contactForm) {
     } finally {
       submitButton.disabled = false;
     }
+  });
+})();
+
+/* Short enquiry form: opens a ready WhatsApp or mail message, so no enquiry depends on the server sending mail. */
+(() => {
+  const lead = document.getElementById('leadForm');
+  if (!lead) return;
+  const subject = 'פרטים על קורס כתיבת סת״ם';
+  const message = () => `שלום, אשמח לקבל פרטים על קורס כתיבת סת״ם.\nשם: ${lead.elements.name.value.trim()}\nטלפון: ${lead.elements.phone.value.trim()}`;
+  const track = channel => trackEvent(channel + '_click', { contact_channel: channel, form_name: 'home_lead', page_path: window.location.pathname });
+  lead.addEventListener('submit', event => {
+    event.preventDefault();
+    track('email');
+    /* A real mailto link, so the shared "write to us" window offers Gmail or the mail program. */
+    const link = document.createElement('a');
+    link.href = 'mailto:Y0548431060@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(message());
+    document.body.append(link);
+    link.click();
+    link.remove();
+  });
+  document.getElementById('leadWhatsapp').addEventListener('click', () => {
+    if (!lead.reportValidity()) return;
+    track('whatsapp');
+    window.open('https://wa.me/972534177677?text=' + encodeURIComponent(message()), '_blank', 'noopener');
+  });
+})();
+
+/* The quill stroke under each heading is drawn once, when the heading comes into view. */
+(() => {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const strokes = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.remove('ink-wait');
+    strokes.unobserve(entry.target);
+  }), { rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('main h2').forEach(heading => {
+    if (heading.getBoundingClientRect().top < window.innerHeight) return;
+    heading.classList.add('ink-wait');
+    strokes.observe(heading);
   });
 })();
