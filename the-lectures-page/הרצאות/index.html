@@ -57,7 +57,7 @@
 <h2 class="extracted-heading">הזמינו הרצאה</h2>
 <p>מלאו את הפרטים בטופס למטה ואנו נשוב אליכם בהקדם לתיאום ההרצאה.</p><p>הרצאות בכל הארץ!!!</p>
       </div>
-      <form class="contact-form article-form-card" id="contactForm">
+      <form class="contact-form article-form-card" id="contactForm" data-form-name="lecture">
         <div class="form-row">
           <label for="name">שם מלא</label>
           <input type="text" id="name" name="name" required>
@@ -78,9 +78,10 @@
           <label for="website">Website</label>
           <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
         </div>
-        <button type="submit" class="btn btn-gold form-submit">שליחה</button>
+        <button type="submit" class="btn btn-gold form-submit">שליחה במייל</button>
+        <button type="button" class="btn form-submit" id="contactWhatsapp" style="margin-top:10px">שליחה בוואטסאפ</button>
         <p class="form-status" id="formStatus" role="status"></p>
-        <p class="form-note">הפנייה תישלח ישירות למייל של המכון. אפשר גם ליצור קשר ישירות בוואטסאפ.</p>
+        <p class="form-note">תיפתח הודעה מוכנה עם הפרטים, ונשאר רק לשלוח אותה.</p>
       </form>
     </article>
     <div class="article-cta">
@@ -111,6 +112,6 @@
   <p class="footer-copy">© <span id="year"></span> מכון אמנות הסת"ם — כל הזכויות שמורות</p>
 </footer>
 
-<script src="../../scripts/main.js?v=20261223-contact"></script>
+<script src="../../scripts/main.js?v=20261223-forms"></script>
 </body>
 </html>

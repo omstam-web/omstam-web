@@ -227,39 +227,45 @@ document.querySelectorAll('.video-frame[data-youtube-id]').forEach(frame => {
   }, { once: true });
 });
 
+/* Enquiry forms on the inner pages: like the home form, they open a ready mail or WhatsApp message,
+   so no enquiry depends on the server sending mail. */
 const contactForm = document.getElementById('contactForm');
 const formStatus = document.getElementById('formStatus');
 if (contactForm) {
-  contactForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const submitBtn = contactForm.querySelector('.form-submit');
-    submitBtn.disabled = true;
-    formStatus.textContent = 'שולח...';
-    formStatus.className = 'form-status';
-
-    try {
-      const res = await fetch('/contact-handler.php', {
-        method: 'POST',
-        body: new FormData(contactForm),
-      });
-      const data = await res.json();
-      if (data.ok) {
-        formStatus.textContent = 'הפנייה נשלחה בהצלחה! נחזור אליך בהקדם.';
-        formStatus.classList.add('ok');
-        trackEvent('generate_lead', {
-          form_name: contactForm.dataset.formName || 'contact',
-          page_path: window.location.pathname,
-        });
-        contactForm.reset();
-      } else {
-        throw new Error(data.error || 'unknown');
-      }
-    } catch (err) {
-      formStatus.textContent = 'לא הצלחנו לשלוח את הטופס. אפשר להתקשר, לשלוח מייל או לשלוח הודעה בוואטסאפ.';
-      formStatus.classList.add('error');
-    } finally {
-      submitBtn.disabled = false;
-    }
+  const isLecture = contactForm.dataset.formName === 'lecture';
+  const subject = isLecture ? 'הזמנת הרצאה' : 'בדיקת התאמה לקורס כתיבת סת״ם';
+  const value = name => contactForm.elements[name]?.value.trim() || '';
+  const message = () => [
+    isLecture ? 'שלום, אשמח לתאם הרצאה.' : 'שלום, אשמח לבדוק התאמה לקורס כתיבת סת״ם.',
+    `שם: ${value('name')}`,
+    `טלפון: ${value('phone')}`,
+    value('email') && `אימייל: ${value('email')}`,
+    value('message') && `${isLecture ? 'מקום ומועד' : 'ניסיון בכתיבה'}: ${value('message')}`,
+  ].filter(Boolean).join('\n');
+  const track = channel => trackEvent(channel + '_click', {
+    contact_channel: channel,
+    form_name: contactForm.dataset.formName || 'contact',
+    page_path: window.location.pathname,
+  });
+  const opened = () => {
+    formStatus.textContent = 'ההודעה מוכנה. נשאר רק לשלוח אותה.';
+    formStatus.className = 'form-status ok';
+  };
+  contactForm.addEventListener('submit', event => {
+    event.preventDefault();
+    track('email');
+    const link = document.createElement('a');
+    link.href = 'mailto:Y0548431060@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(message());
+    document.body.append(link);
+    link.click();
+    link.remove();
+    opened();
+  });
+  document.getElementById('contactWhatsapp')?.addEventListener('click', () => {
+    if (!contactForm.reportValidity()) return;
+    track('whatsapp');
+    window.open('https://wa.me/972534177677?text=' + encodeURIComponent(message()), '_blank', 'noopener');
+    opened();
   });
 }
 
