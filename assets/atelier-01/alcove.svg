@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 740" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="stone" x2="0.86" y2=".6"><stop stop-color="#a3896d"/><stop offset=".28" stop-color="#fff4db"/><stop offset=".6" stop-color="#f3e6d0"/><stop offset="1" stop-color="#c8b091"/></linearGradient>
+ <linearGradient id="light"><stop stop-color="#765641"/><stop offset=".18" stop-color="#fff6e9"/><stop offset=".55" stop-color="#e6d5c1"/><stop offset="1" stop-color="#937758"/></linearGradient>
+ <linearGradient id="wall" x2="0.94" y2=".34"><stop stop-color="#cbb395"/><stop offset=".46" stop-color="#e4d1b6"/><stop offset=".94" stop-color="#ffefd8"/></linearGradient>
+ <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="13"/></filter>
+ <path id="curve" d="M37 750V210C37 -33 1063 -33 1063 210V750"/>
+ <g id="column">
+  <path fill="url(#light)" d="M11 204h54v546H11z"/>
+  <path fill="url(#stone)" stroke="#a69175" d="M3 191h70v12l-9 5-6 16H17l-6-16-8-5z"/>
+  <path stroke="#fff5dd" stroke-width="4" d="M5 194h66M10 204h56M15 223h46"/>
+  <path stroke="#9f7741" stroke-width="2" d="M4 199h68M17 227h42"/>
+ </g>
+</defs>
+<use href="#curve" fill="url(#wall)" stroke="#624329" stroke-width="72" opacity=".45" filter="url(#soft)" transform="translate(-5 -4)"/>
+<use href="#curve" fill="url(#wall)"/>
+<use href="#curve" fill="none" stroke="#59432f" stroke-width="75" opacity=".55" filter="url(#soft)" transform="translate(10 17)"/>
+<g fill="none">
+ <use href="#curve" stroke="url(#stone)" stroke-width="58"/>
+ <use href="#curve" stroke="#96754f" stroke-width="45"/>
+ <use href="#curve" stroke="#fff1d9" stroke-width="42"/>
+ <use href="#curve" stroke="url(#stone)" stroke-width="36"/>
+ <use href="#curve" stroke="#ae8352" stroke-width="23"/>
+ <use href="#curve" stroke="#fff0d0" stroke-width="20"/>
+ <use href="#curve" stroke="url(#stone)" stroke-width="15"/>
+</g>
+<use href="#column"/><use href="#column" transform="translate(1100) scale(-1 1)"/>
+</svg>
