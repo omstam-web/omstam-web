@@ -1,0 +1,32 @@
+/* Lectures page: extends home.css and course.css */
+.lectures-page .hero:before{background-image:url(/assets/img/lectures/lecture-yeshiva-camp.jpg);background-position:38% center}
+.lectures-page .learn p+p{margin-top:12px}
+.lecture-topics{padding:4.5vw 7% 5vw;background:#f4e9dc}
+.topics-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 5%;margin-top:26px}
+.topic{padding:20px 0;border-top:1px solid #bda998}
+.topic h3{margin:0 0 6px;font:bold 27px/1.15 David,serif;color:var(--wine)}
+.topic p{margin:0;max-width:34ch}
+.lectures-page .works-head h2:after{margin-inline:auto}
+.lectures-page .works{margin-top:0;border-radius:0}
+.kids{padding:5vw 7%;background:linear-gradient(110deg,#d9c3aa,#eee1d6 60%)}
+.kids-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:6%;align-items:center;direction:rtl}
+.kids-layout>div{order:-1}
+.kids-poster img{display:block;width:100%;max-width:470px;height:auto;margin:auto;border-radius:28px 6px 28px 6px;box-shadow:0 12px 30px #49261833}
+.kids .benefits-list{margin:18px 0 26px}
+.kids h2{font-size:clamp(34px,3.3vw,60px)}
+.lectures-page .group-course h2{font-size:clamp(32px,2.9vw,52px)}
+.organizer{font-size:21px;color:var(--wine)}
+.lecture-videos{padding:4.5vw 7% 7vw;background:#f4e9dc}
+.lecture-videos iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:20px 4px 20px 4px;margin-bottom:9px;background:#241712}
+.lectures-page .all-films{max-width:none;margin:30px 0 0;text-align:center}
+.yt-link{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:inherit;font:bold 21px/1.2 David,serif;text-decoration:none}
+.yt-link svg{width:42px;height:30px;flex:none}
+.yt-link:hover span{text-decoration:underline}
+@media(max-width:760px){
+ .lecture-topics,.kids,.lecture-videos{padding:44px 6% 50px}
+ .topics-grid,.kids-layout{grid-template-columns:1fr}
+ .kids-layout{gap:28px}
+ .topic{padding:15px 0}
+ .kids .cta{width:100%;box-sizing:border-box}
+ .lecture-videos{padding-bottom:70px}
+}

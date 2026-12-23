@@ -1,172 +1,117 @@
-<!doctype html>
-<html lang="he" dir="rtl">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>הרצאות וסדנאות בעולם הסת״ם | מכון אמנות הסת״ם</title>
-  <meta name="description" content="הרצאות וסדנאות בעולם הסת״ם מאת הרב יוחאי אוחיון, בשילוב הלכה, מחקר, כתבי־יד נדירים והדגמות מעשיות.">
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>הרצאות סת״ם לכוללים, ישיבות ותלמודי תורה | הרב יוחאי אוחיון</title>
+  <meta name="description" content="הרצאות על קלף, דיו, תפילין, מזוזות ומגילות, עם כתבי־יד נדירים, סרטונים והדגמות. הרב יוחאי אוחיון מגיע לכולל, לישיבה ולתלמוד התורה שלכם.">
   <link rel="canonical" href="https://omstam.com/הרצאות-סדנאות-וצפייה/">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles/main.css">
-  <link rel="stylesheet" href="../styles/site-structure.css">
-  <style>
-    .lectures-hero { padding-bottom: 68px; }
-    .lectures-hero-grid { display: grid; grid-template-columns: 1.02fr .98fr; gap: clamp(34px, 6vw, 76px); align-items: center; }
-    .lectures-hero-copy p { max-width: 680px; }
-    .lectures-hero-image { aspect-ratio: 4 / 3; overflow: hidden; border: 6px solid rgba(255,253,248,.82); border-radius: 180px 180px 24px 24px; box-shadow: 0 22px 45px rgba(48,42,38,.18); }
-    .lectures-hero-image img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
-    .lecturer-line { margin-top: 23px !important; color: var(--ink) !important; font-weight: 700; line-height: 1.5; }
-    .lecturer-line span { display: block; font-weight: 500; color: #5b4c3e; }
-    .booking-box { margin-top: 28px; padding: 24px 26px; border-right: 4px solid var(--gold); background: rgba(255,253,248,.76); border-radius: 18px 8px 8px 18px; }
-    .booking-box h2 { font-size: 1.35rem; margin-bottom: 14px; }
-    .booking-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-    .booking-actions .btn { padding: 10px 21px; font-size: .96rem; }
-    .section-intro { max-width: 760px; margin-bottom: 30px; font-size: 1.08rem; color: #5b4c3e; }
-    .lecture-poster-section { padding-top: 34px; }
-    .lecture-poster-link { display: block; width: min(100%, 760px); margin: 0 auto; border-radius: 24px; overflow: hidden; box-shadow: 0 18px 42px rgba(48,42,38,.16); }
-    .lecture-poster { display: block; width: 100%; height: auto; }
-    .lecture-gallery { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
-    .lecture-photo { grid-column: span 4; margin: 0; overflow: hidden; background: var(--paper); border: 1px solid rgba(181,138,61,.36); border-radius: 34px 34px 12px 12px; box-shadow: 0 12px 28px rgba(48,42,38,.09); }
-    .lecture-photo.featured { grid-column: span 6; }
-    .lecture-photo img { width: 100%; height: 265px; object-fit: cover; }
-    .lecture-photo.featured img { height: 340px; }
-    .lecture-photo.portrait img { object-position: center 28%; }
-    .lecture-photo figcaption { min-height: 64px; padding: 15px 18px; color: #4a4030; font-weight: 600; line-height: 1.45; }
-    .organizer-callout { display: grid; grid-template-columns: 1fr auto; gap: 34px; align-items: center; }
-    .organizer-callout p { max-width: 780px; }
-    .organizer-benefit { color: var(--burgundy) !important; font-size: 1.18rem; font-weight: 700; }
-    .lessons-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 32px; }
-    .lesson-card { overflow: hidden; background: var(--paper); border: 1px solid rgba(181,138,61,.36); border-radius: 34px 34px 12px 12px; box-shadow: 0 12px 28px rgba(48,42,38,.09); }
-    .lesson-video { aspect-ratio: 16 / 9; background: var(--ink); }
-    .lesson-video iframe { width: 100%; height: 100%; border: 0; display: block; }
-    .lesson-card h3 { padding: 18px 20px 20px; margin: 0; color: var(--burgundy); font-size: 1.25rem; }
-    .channel-link { margin-top: 30px; text-align: center; }
-    .all-videos { margin-top: 42px; padding: clamp(22px,4vw,38px); background: linear-gradient(145deg,#fffdf8,#f3e7d3); border: 1px solid rgba(181,138,61,.36); border-radius: 48px 48px 16px 16px; box-shadow: 0 14px 34px rgba(48,42,38,.09); }
-    .all-videos h3 { font-size: clamp(1.55rem,3vw,2.15rem); margin-bottom: 8px; }
-    .all-videos p { color: #5b4c3e; margin: 0 0 22px; }
-    .channel-playlist { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 28px 28px 10px 10px; background: var(--ink); }
-    .channel-playlist iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    @media (max-width: 900px) {
-      .lectures-hero-grid, .organizer-callout { grid-template-columns: 1fr; }
-      .lectures-hero-image { max-width: 680px; }
-      .lessons-grid { grid-template-columns: 1fr; }
-      .lecture-photo, .lecture-photo.featured { grid-column: span 6; }
-    }
-    @media (max-width: 620px) {
-      .lecture-gallery { grid-template-columns: 1fr; }
-      .lecture-photo, .lecture-photo.featured { grid-column: auto; }
-      .lecture-photo img, .lecture-photo.featured img { height: 240px; }
-      .booking-actions .btn { width: 100%; text-align: center; }
-    }
-  </style>
-</head>
-<body class="site-structure-page">
-  <header class="site-header">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="he_IL">
+  <meta property="og:url" content="https://omstam.com/הרצאות-סדנאות-וצפייה/">
+  <meta property="og:title" content="הרצאות סת״ם לכוללים, ישיבות ותלמודי תורה | הרב יוחאי אוחיון">
+  <meta property="og:description" content="הרצאות על קלף, דיו, תפילין, מזוזות ומגילות, עם כתבי־יד נדירים, סרטונים והדגמות. הרב יוחאי אוחיון מגיע לכולל, לישיבה ולתלמוד התורה שלכם.">
+  <meta property="og:image" content="https://omstam.com/assets/img/lectures/lecture-yeshiva-camp.jpg">
+  <link rel="preload" as="image" href="/assets/img/lectures/lecture-yeshiva-camp.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="/assets/atelier-01/home.css?v=3">
+  <link rel="stylesheet" href="/assets/atelier-01/course.css?v=6">
+  <link rel="stylesheet" href="/assets/atelier-01/lectures.css?v=2">
+</head><body class="home-course course-short lectures-page">
+  <header class="site-header" id="top">
     <div class="wrap header-inner">
-      <a href="../index.html" class="brand"><img src="../assets/img/brand/logo-omanut-hastam.webp" alt="מכון אמנות הסת״ם" class="brand-logo"><span class="brand-name">מכון אמנות הסת״ם</span></a>
-      <nav class="main-nav"><a href="../קורס-כתיבת-סתם-ספרדי/index.html">קורס כתיבת סת״ם</a><a href="../שיפור-כתב-והשתלמויות/index.html">שיפור והשתלמויות</a><a href="../מאמרים/index.html">מאמרים</a><a href="../צורות-האותיות-בכתב-הספרדי/index.html">צורות האותיות</a></nav>
+      <a href="/" class="brand" aria-label="מכון אמנות הסת״ם - לדף הבית">
+        
+        <span>מכון אמנות הסת״ם</span>
+      </a>
+      
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="תפריט" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+      <nav class="main-nav" id="mainNav" aria-label="ניווט ראשי">
+        <a href="https://omstam.com/קורס-כתיבת-סתם-ספרדי/">קורס כתיבת סת״ם</a>
+        <a href="https://omstam.com/שיפור-כתב-והשתלמויות/">שיפור והשתלמויות</a>
+        <a href="https://omstam.com/מאמרים/">מאמרים</a>
+        <a href="https://omstam.com/צורות-האותיות-בכתב-הספרדי/">צורות האותיות</a>
+        <a href="https://omstam.com/הרצאות-סדנאות-וצפייה/" aria-current="page">הרצאות וסרטונים</a>
+      <a href="#contact">להזמנת הרצאה</a></nav>
     </div>
   </header>
 
   <main>
-    <section class="page-hero lectures-hero">
-      <div class="wrap lectures-hero-grid">
-        <div class="lectures-hero-copy">
-          <p class="eyebrow">לקהילות, ישיבות, כוללים ובתי מדרש</p>
-          <h1>הרצאות וסדנאות בעולם הסת״ם</h1>
-          <p>עולם הסת״ם נפתח לקהל בהרצאות מרתקות, המשלבות <strong>הלכה, מחקר, כתבי־יד נדירים והדגמות מעשיות</strong>.</p>
-          <p>בהרצאות ובסדנאות נחשפים המשתתפים לתהליכי הייצור והכתיבה של ספרי תורה, תפילין ומזוזות — החל מהכנת הקלף והדיו, דרך כתיבת האותיות, ועד לייצור בתי התפילין, הרצועות והקשרים.</p>
-          <p>השיעור מלווה במצגות, בתמונות ובסרטונים מיוחדים, ומותאם לישיבות, כוללים, בתי מדרש וקהילות.</p>
-          <p class="lecturer-line">מאת הרב יוחאי אוחיון<span>ראש מכון אמנות הסת״ם ומומחה בהוראת הכתב הספרדי</span></p>
-          <div class="booking-box">
-            <h2>להזמנת הרצאה, סדנה או שיעור</h2>
-            <div class="booking-actions">
-              <a class="btn btn-gold" href="mailto:Y0548431060@gmail.com">פנו אלינו בדוא״ל</a>
-              <a class="btn btn-outline-dark" href="https://wa.me/972534177677" target="_blank" rel="noopener">שלחו הודעה בווטסאפ</a>
-              <a class="btn btn-outline-dark" href="tel:0534177677">התקשרו: 053-4177677</a>
-            </div>
-          </div>
-        </div>
-        <div class="lectures-hero-image">
-          <img src="../assets/img/lectures/netivot-olam-camp.webp" alt="הרב יוחאי אוחיון מרצה בקמפ של ישיבת נתיבות עולם" width="1600" height="1067">
-        </div>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid"><div class="hero-copy">
+        <p class="six">לכוללים, לישיבות ולבתי מדרש</p>
+        <h1 id="hero-title">הלכות סת״ם<br>שרואים בעיניים</h1>
+        <p class="hero-lead">הרצאות עם כתבי־יד נדירים, סרטונים והדגמות מעשיות, אצלכם בבית המדרש</p>
+        <p class="hero-author"><strong>מאת הרב יוחאי אוחיון</strong><span>ראש מכון אמנות הסת״ם · מומחה בהוראת הכתב הספרדי</span></p>
+        <div class="contacts"><a class="cta cta-line cta-mail" href="mailto:Y0548431060@gmail.com?subject=%D7%94%D7%96%D7%9E%D7%A0%D7%AA%20%D7%94%D7%A8%D7%A6%D7%90%D7%94">לשלוח מייל</a><a class="cta" href="tel:0534177677" aria-label="להתקשר 053-4177677"><span dir="ltr">053-4177677</span></a><a class="cta cta-line" href="https://wa.me/972534177677?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%94%D7%96%D7%9E%D7%A0%D7%AA%20%D7%94%D7%A8%D7%A6%D7%90%D7%94"><span>וואטסאפ</span></a></div>
+      </div></div>
+    </section>
+
+    <section class="facts" aria-label="ההרצאה בקצרה"><div class="trust-grid">
+      <div class="trust-item"><strong>מגיעים אליכם</strong><span>לכולל, לישיבה או לקהילה</span></div>
+      <div class="trust-item"><strong>הלכה ומחקר</strong><span>מהמקורות ועד המעשה</span></div>
+      <div class="trust-item"><strong>מצגת וסרטונים</strong><span>כתבי־יד ותהליכי ייצור</span></div>
+      <div class="trust-item"><strong>מותאם לקהל</strong><span>לאברכים, לבחורים ולילדים</span></div>
+    </div></section>
+
+    <section class="video-section learn" aria-labelledby="kollel-title"><div class="learn-grid">
+      <div>
+        <p class="eyebrow">הרצאות לכוללים</p>
+        <h2 id="kollel-title">האברכים לומדים על הקלף. כאן הם גם רואים אותו</h2>
+        <p>מי שלמד הלכות סת״ם מתוך הספר מכיר את המושגים: עיבוד לשמה, חק תוכות, ריבוע הבתים. בהרצאה המושגים האלה מקבלים צורה, והסוגיה מתבהרת.</p>
+        <p>הרב יוחאי אוחיון מלווה כל נושא בתמונות, בסרטונים מתוך תהליך הייצור ובדוגמאות מכתבי־יד, ומחבר בין דברי הפוסקים לבין מה שקורה בפועל על שולחן הסופר.</p>
+      </div>
+      <div>
+        <h3>מתאים במיוחד</h3>
+        <ul class="benefits-list"><li>לכולל שלומד הלכות סת״ם או תפילין</li><li>ליום עיון או לשיעור מיוחד לאברכים</li><li>לסדר ערב, לבין הזמנים ולקמפ</li><li>לקהילה, לפני פורים או לקראת בדיקת מזוזות</li></ul>
+        <a class="reading" href="#contact">לתיאום הרצאה בכולל שלכם</a>
+      </div>
+    </div></section>
+
+    <section class="lecture-topics" aria-labelledby="topics-title">
+      <div class="works-head"><p class="eyebrow">נושאי ההרצאות</p><h2 id="topics-title">על מה תרצו לשמוע?</h2></div>
+      <div class="topics-grid"><div class="topic"><h3>הקלף והדיו</h3><p>איך עור הופך לקלף, ממה עשוי הדיו, ומה הופך אותם לכשרים ולמהודרים.</p></div><div class="topic"><h3>בתי התפילין</h3><p>ההבדל בין הסוגים, שלבי הייצור, ועל אילו הידורים כדאי לשלם.</p></div><div class="topic"><h3>רצועות וקשרים</h3><p>איך מייצרים את הרצועות, ומה צריך לדעת על קשר של ראש ושל יד.</p></div><div class="topic"><h3>צורת האותיות</h3><p>הכתב הספרדי לאורך הדורות, עם צילומים מכתבי־יד נדירים.</p></div><div class="topic"><h3>בדיקת מזוזות</h3><p>מה בודקים, אילו שאלות מתעוררות, ואיך נראית טעות מקרוב.</p></div><div class="topic"><h3>כתיבת מגילת אסתר</h3><p>הלכות המגילה והכתיבה עצמה, לקראת פורים.</p></div></div>
+    </section>
+
+    <section class="proof-section works" aria-labelledby="places-title">
+      <div class="works-head"><p class="eyebrow">מההרצאות</p><h2 id="places-title">כאן כבר היינו</h2></div>
+      <div class="works-grid">
+        <figure><img src="/assets/img/lectures/lecture-beit-midrash.jpg" width="1400" height="932" loading="lazy" alt="הרב יוחאי אוחיון מרצה: בית המדרש אהל שמשון: הדיו והקלף">בית המדרש אהל שמשון: הדיו והקלף</figure>
+        <figure><img src="/assets/img/lectures/lecture-dirshu.jpg" width="1400" height="630" loading="lazy" alt="הרב יוחאי אוחיון מרצה: שיעור מטעם ארגון דרשו, בני ברק">שיעור מטעם ארגון דרשו, בני ברק</figure>
+        <figure><img src="/assets/img/lectures/lecture-yeshiva-bnei-brak.jpg" width="1400" height="1050" loading="lazy" alt="הרב יוחאי אוחיון מרצה: ישיבתו של הרב דרורי, בני ברק">ישיבתו של הרב דרורי, בני ברק</figure>
+        <figure><img src="/assets/img/lectures/lecture-synagogue.jpg" width="1400" height="1050" loading="lazy" alt="הרב יוחאי אוחיון מרצה: בית הכנסת קארו, בראשות הרב מלכה">בית הכנסת קארו, בראשות הרב מלכה</figure>
+        <figure><img src="/assets/img/lectures/lecture-mezuzah-checking.jpg" width="1400" height="932" loading="lazy" alt="הרב יוחאי אוחיון מרצה: בדיקת מזוזות בבית המדרש אנטר, בני ברק">בדיקת מזוזות בבית המדרש אנטר, בני ברק</figure>
+        <figure><img src="/assets/img/lectures/lecture-police-rabbis.jpg" width="1054" height="1400" loading="lazy" alt="הרב יוחאי אוחיון מרצה: רבני המשטרה, המכללה הלאומית לשוטרים">רבני המשטרה, המכללה הלאומית לשוטרים</figure>
       </div>
     </section>
 
-    <section class="page-section lecture-poster-section" aria-label="הרצאת התפילין שלי למנהלים ולרכזים">
-      <div class="wrap">
-        <a class="lecture-poster-link" href="https://wa.me/972534177677" target="_blank" rel="noopener" aria-label="להזמנת הרצאת התפילין שלי">
-          <img class="lecture-poster" src="../assets/img/lectures/tefillin-lecture-managers.webp" alt="התפילין שלי — הרצאה חווייתית לתלמידים לקראת בר המצווה עם הרב יוחאי אוחיון" width="1122" height="1402">
-        </a>
+    <section class="kids" id="talmud-torah" aria-labelledby="kids-title"><div class="kids-layout">
+      <a class="kids-poster" href="/assets/img/lectures/lecture-my-tefillin-poster.jpg" target="_blank" rel="noopener" aria-label="לפתיחת המודעה בגודל מלא"><img src="/assets/img/lectures/lecture-my-tefillin-poster.jpg" width="1120" height="1400" loading="lazy" alt="מודעה: התפילין שלי, מהייצור ועד ההנחה. הרצאה חווייתית לתלמידים לקראת בר המצווה"></a>
+      <div>
+        <p class="eyebrow">לתלמודי תורה · למנהלים ולרכזים</p>
+        <h2 id="kids-title">״התפילין שלי״: מהייצור ועד ההנחה</h2>
+        <p>הרצאה חווייתית לתלמידים לקראת בר המצווה. הילדים יוצאים למסע אל עולם התפילין ומגלים מה יש בתוך הבתים שהם עומדים להניח.</p>
+        <ul class="benefits-list"><li>בתי התפילין, הפרשיות, הרצועות והקשרים</li><li>מצגת, תמונות נדירות וסרטונים מתהליך הייצור</li><li>בשפה של ילדים, עם ידע וחיבור למצווה</li></ul>
+        <a class="cta" href="https://wa.me/972534177677?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%94%D7%94%D7%A8%D7%A6%D7%90%D7%94%20%22%D7%94%D7%AA%D7%A4%D7%99%D7%9C%D7%99%D7%9F%20%D7%A9%D7%9C%D7%99%22%20%D7%9C%D7%AA%D7%9C%D7%9E%D7%95%D7%93%20%D7%AA%D7%95%D7%A8%D7%94">להזמנת ההרצאה לתלמוד התורה</a>
       </div>
+    </div></section>
+
+    <section class="video-section learn group-course" aria-labelledby="group-title"><div class="learn-grid">
+      <div>
+        <p class="eyebrow">יותר מהרצאה אחת</p>
+        <h2 id="group-title">קורס סת״ם מלא, אצלכם בכולל</h2>
+      </div>
+      <div>
+        <p>אפשר להזמין לכולל או לבית המדרש הכשרה ממוקדת באחד מתחומי הסת״ם, או קורס מלא לקבוצה, בשעות שמתאימות לכם.</p>
+        <p class="organizer"><strong>מי שמארגן קבוצה מלאה משתתף בקורס ללא עלות.</strong></p>
+        <a class="reading" href="https://wa.me/972534177677?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A7%D7%95%D7%A8%D7%A1%20%D7%A1%D7%AA%D7%B4%D7%9D%20%D7%9C%D7%A7%D7%91%D7%95%D7%A6%D7%94%20%D7%91%D7%9B%D7%95%D7%9C%D7%9C">לשאול על קורס לקבוצה</a>
+      </div>
+    </div></section>
+
+    <section class="lecture-videos" id="videos" aria-labelledby="videos-title">
+      <div class="works-head"><p class="eyebrow">שיעורים לצפייה</p><h2 id="videos-title">לשמוע לפני שמזמינים</h2></div>
+      <div class="works-grid"><figure><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/cSiHJ0mEBqk?rel=0" title="איך כותבים מגילת אסתר" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>איך כותבים מגילת אסתר</figure><figure><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/sNmZ-T1Bj_w?rel=0" title="בתי תפילין: ההבדל בין הסוגים" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>בתי תפילין: ההבדל בין הסוגים</figure><figure><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/mBMrXOuZZHo?rel=0" title="הקלף לכתיבת סת״ם" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>הקלף לכתיבת סת״ם</figure></div>
+      <p class="all-films"><a class="yt-link" href="https://www.youtube.com/@omstam-/videos" target="_blank" rel="noopener"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#e00000"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg><span>לכל הסרטונים בערוץ היוטיוב</span></a></p>
     </section>
 
-    <section class="page-section">
-      <div class="wrap">
-        <h2>הרצאות מול קהלים מגוונים</h2>
-        <p class="section-intro">המפגש הישיר עם עולם הסת״ם הופך נושא מקצועי ומורכב לחוויה בהירה, מוחשית ומרתקת.</p>
-        <div class="lecture-gallery">
-          <figure class="lecture-photo featured"><img loading="lazy" src="../assets/img/lectures/ohel-shimshon.webp" alt="הרצאה בבית המדרש אהל שמשון בנושא הדיו והקלף"><figcaption>הרצאה בבית המדרש אהל שמשון בנושא הדיו והקלף</figcaption></figure>
-          <figure class="lecture-photo featured"><img loading="lazy" src="../assets/img/lectures/dirshu.webp" alt="שיעור מטעם ארגון דרשו בבני ברק"><figcaption>שיעור מטעם ארגון דרשו בבני ברק</figcaption></figure>
-          <figure class="lecture-photo portrait"><img loading="lazy" src="../assets/img/lectures/police-rabbis.webp" alt="הרצאה לרבני המשטרה במכללה הלאומית לשוטרים"><figcaption>הרצאה לרבני המשטרה במכללה הלאומית לשוטרים</figcaption></figure>
-          <figure class="lecture-photo"><img loading="lazy" src="../assets/img/lectures/rabbi-drori-yeshiva.webp" alt="הרצאה בישיבתו של הרב דרורי בבני ברק"><figcaption>הרצאה בישיבתו של הרב דרורי בבני ברק</figcaption></figure>
-          <figure class="lecture-photo"><img loading="lazy" src="../assets/img/lectures/karo-synagogue.webp" alt="שיעור בבית הכנסת קארו בראשות הרב מלכה"><figcaption>שיעור בבית הכנסת קארו בראשות הרב מלכה</figcaption></figure>
-          <figure class="lecture-photo"><img loading="lazy" src="../assets/img/lectures/mezuzah-inspection.webp" alt="שיעור בדיקת מזוזה בבית המדרש אנטר בבני ברק"><figcaption>שיעור בדיקת מזוזה בבית המדרש אנטר בבני ברק</figcaption></figure>
-          <figure class="lecture-photo"><img loading="lazy" src="../assets/img/lectures/netivot-olam-camp.webp" alt="הרצאה בקמפ של ישיבת נתיבות עולם בנחלים"><figcaption>הרצאה בקמפ של ישיבת נתיבות עולם בנחלים</figcaption></figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="page-section alt">
-      <div class="wrap">
-        <div class="callout organizer-callout">
-          <div>
-            <h2>רוצים להביא את ההכשרה אליכם?</h2>
-            <p>ניתן להזמין לכולל או לבית המדרש <strong>הכשרה מקצועית וממוקדת</strong> באחד מתחומי הסת״ם, או לארגן <strong>קורס מלא לקבוצה</strong> — אצלכם, בשעות המתאימות למסגרת.</p>
-            <p class="organizer-benefit">יוזם שמרכז קבוצה מלאה נהנה מהשתתפות בקורס ללא עלות.</p>
-          </div>
-          <div class="booking-actions">
-            <a class="btn btn-gold" href="mailto:Y0548431060@gmail.com?subject=%D7%91%D7%99%D7%A8%D7%95%D7%A8%20%D7%A2%D7%9C%20%D7%94%D7%9B%D7%A9%D7%A8%D7%94%20%D7%90%D7%95%20%D7%A7%D7%95%D7%A8%D7%A1%20%D7%91%D7%9B%D7%95%D7%9C%D7%9C">פנו בדוא״ל לקבלת פרטים</a>
-            <a class="btn btn-outline-dark" href="https://wa.me/972534177677" target="_blank" rel="noopener">שלחו הודעה בווטסאפ</a>
-            <a class="btn btn-outline-dark" href="tel:0534177677">התקשרו: 053-4177677</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="page-section">
-      <div class="wrap">
-        <h2>שיעורים לצפייה</h2>
-        <p class="section-intro">שיעורים נבחרים, ולאחריהם ספריית הסרטונים המלאה של מכון אמנות הסת״ם.</p>
-        <div class="lessons-grid">
-          <article class="lesson-card">
-            <div class="lesson-video"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/cSiHJ0mEBqk" title="שיעור בהלכות מגילת אסתר" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-            <h3>שיעור בהלכות מגילת אסתר</h3>
-          </article>
-          <article class="lesson-card">
-            <div class="lesson-video"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/sNmZ-T1Bj_w" title="שיעור בנושא בתי התפילין" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-            <h3>שיעור בנושא בתי התפילין</h3>
-          </article>
-          <article class="lesson-card">
-            <div class="lesson-video"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/mBMrXOuZZHo" title="שיעור בנושא הקלף" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-            <h3>שיעור בנושא הקלף</h3>
-          </article>
-        </div>
-        <div class="all-videos">
-          <h3>כל הסרטונים של מכון אמנות הסת״ם</h3>
-          <p>כל סרטוני הכתיבה, הקלף, הדיו, בתי התפילין, הרצועות, הקשרים, ההדרכות וההרצאות — במקום אחד. הרשימה מתעדכנת אוטומטית בכל פעם שעולה סרטון חדש לערוץ.</p>
-          <div class="channel-playlist">
-            <iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/videoseries?list=UUuKJJPeXtfkKjAba6_1WGOg&rel=0" title="כל הסרטונים של מכון אמנות הסת״ם" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-          </div>
-          <div class="channel-link"><a class="btn btn-outline-dark" href="https://www.youtube.com/@omstam-/videos" target="_blank" rel="noopener">לצפייה בערוץ היוטיוב</a></div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="page-footer"><div class="wrap"><span>מכון אמנות הסת״ם · הרב יוחאי אוחיון</span><a href="../מדיניות-פרטיות/index.html">מדיניות פרטיות</a><a href="../הצהרת-נגישות/index.html">הצהרת נגישות</a><a href="mailto:Y0548431060@gmail.com">שלחו מייל</a></div></footer>
-  <script src="../scripts/main.js?v=20261223-contact"></script>
-</body>
-</html>
+    <section id="contact" class="closing-section" aria-labelledby="closing-title"><div class="wrap closing-layout"><div class="closing-copy">
+      <p class="eyebrow">להזמנת הרצאה</p>
+      <h2 id="closing-title">מתי נבוא אליכם?</h2>
+      <p>כתבו לנו איפה, למי ובאיזה נושא, ונתאם יחד הרצאה שמתאימה לכם.</p>
+      <div class="contacts"><a class="cta cta-line cta-mail" href="mailto:Y0548431060@gmail.com?subject=%D7%AA%D7%99%D7%90%D7%95%D7%9D%20%D7%94%D7%A8%D7%A6%D7%90%D7%94">לשלוח מייל</a><a class="cta" href="tel:0534177677" aria-label="להתקשר 053-4177677"><span dir="ltr">053-4177677</span></a><a class="cta cta-line" href="https://wa.me/972534177677?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%AA%D7%90%D7%9D%20%D7%94%D7%A8%D7%A6%D7%90%D7%94.%20%D7%94%D7%9E%D7%A7%D7%95%D7%9D%3A%20%2C%20%D7%94%D7%A7%D7%94%D7%9C%3A%20%2C%20%D7%94%D7%A0%D7%95%D7%A9%D7%90%3A%20"><span>וואטסאפ</span></a></div>
+    </div></div></section>
+  </main><footer><a href="/">מכון אמנות הסת״ם</a><a href="https://www.youtube.com/@omstam-">לערוץ היוטיוב</a><a href="https://omstam.com/מדיניות-פרטיות/">מדיניות פרטיות</a><a href="https://omstam.com/הצהרת-נגישות/">הצהרת נגישות</a><button type="button" class="weekly-open">הצטרפות למאמר השבועי</button><small>© מכון אמנות הסת״ם</small></footer><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Service","name":"הרצאות וסדנאות בעולם הסת״ם","description":"הרצאות על קלף, דיו, תפילין, מזוזות ומגילות, עם כתבי־יד נדירים, סרטונים והדגמות. הרב יוחאי אוחיון מגיע לכולל, לישיבה ולתלמוד התורה שלכם.","url":"https://omstam.com/הרצאות-סדנאות-וצפייה/","serviceType":"הרצאה","areaServed":{"@type":"Country","name":"ישראל"},"provider":{"@type":"EducationalOrganization","name":"מכון אמנות הסת״ם","url":"https://omstam.com/","telephone":"+972-53-417-7677"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"דף הבית","item":"https://omstam.com/"},{"@type":"ListItem","position":2,"name":"הרצאות וסרטונים","item":"https://omstam.com/הרצאות-סדנאות-וצפייה/"}]}]}</script><script src="/scripts/main.js?v=20261223-contact"></script></body></html>
