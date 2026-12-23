@@ -1,0 +1,47 @@
+/* Course details page: extends home.css */
+.course-short .hero:before{background:url(lesson-group.webp) left bottom/auto 92% no-repeat;mask-image:none}
+.course-short .hero:after{display:none}
+.course-short .hero{background:linear-gradient(110deg,#d9c3aa,#eee1d6 55%)}
+.course-short h1{font-size:clamp(42px,4.5vw,92px);line-height:1.05}
+.course-short .facts{background:#e8e1da url(paper.webp) center/cover;padding:26px 6% calc(26px + 2vw)}
+.course-short .facts .trust-grid{grid-template-columns:repeat(4,1fr);margin:0}
+.course-short .trust-item:nth-child(3){border-inline-start:1px solid #947969}
+.course-short .trust-item strong{font-size:25px;color:var(--wine)}
+.course-short .learn,.course-short .faq{padding:5vw 7% 6.5vw;text-align:right}
+.learn-grid{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:start}
+.course-short .video-section p{margin:0 0 14px}
+.course-short .learn h2,.course-short .faq h2{font-size:clamp(34px,3.1vw,56px);line-height:1.1}
+.course-short h3{font-size:31px}
+.course-short .works{padding:4.5vw 7% 6.5vw}
+.works-head{text-align:center}
+.works-head p{margin:auto}
+.course-short .works-head h2:after{margin-inline:auto}
+.works-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.works-grid figure{margin:0;padding:10px 10px 12px;background:#fffaf3;border-radius:28px 6px 28px 6px;box-shadow:0 7px 20px #49261826;text-align:center;font:bold 19px David,serif}
+.works-grid img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:20px 4px 20px 4px;margin-bottom:9px}
+.letter{display:flex;align-items:center;justify-content:center;gap:4%;margin-top:42px}
+.letter img{width:min(32%,330px);height:auto;border-radius:24px 6px 24px 6px;box-shadow:0 7px 20px #49261833}
+.letter blockquote{margin:0;max-width:25ch;font:bold clamp(23px,2.1vw,34px)/1.35 David,serif}
+.letter cite{display:block;margin-top:12px;font:16px Arial;color:#604732}
+.course-short .faq{margin-top:-3vw;border-radius:30% 70% 0 0/2vw 4vw 0 0}
+.course-short details{border-bottom:1px solid #bda998}
+.course-short summary{padding:13px 0;font:bold 20px/1.3 David,serif;cursor:pointer}
+.course-short summary:hover{color:var(--wine)}
+.course-short summary::marker{color:var(--wine)}
+@media(max-width:760px){
+ .course-short .hero{padding-bottom:80vw}
+ .course-short .hero:before{height:78vw;background-size:auto 100%;background-position:center bottom}
+ .course-short h1{font-size:clamp(40px,11vw,68px)}
+ .course-short .facts .trust-grid{grid-template-columns:1fr 1fr;row-gap:20px}
+ .course-short .trust-item:nth-child(3){border:0}
+ .learn-grid{display:block}
+ .learn-grid>div+div{margin-top:32px}
+ .course-short .learn,.course-short .faq{padding:40px 6% 50px}
+ .course-short .works{padding:44px 6% 50px}
+ .works-grid{grid-template-columns:1fr;gap:18px}
+ .letter{display:block;text-align:center}
+ .letter img{width:75%;margin-bottom:20px}
+ .letter blockquote{margin:auto}
+}
+.course-short .institute .evening-section{border-top:0;margin-top:0;padding-top:0}
+.course-short .closing-section h2{font-size:clamp(34px,3vw,54px);max-width:16ch;margin-inline:auto}
