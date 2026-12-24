@@ -54,24 +54,23 @@ if(!onHome)document.querySelector('footer')?.insertAdjacentHTML('afterbegin','<b
 const mailBox=document.createElement('dialog');
 mailBox.className='write-mail';
 mailBox.setAttribute('aria-labelledby','write-title');
-mailBox.innerHTML='<form method="dialog"><button aria-label="סגירה">×</button></form><h2 id="write-title">כתבו למכון</h2><p>איך תרצו לשלוח את ההודעה?</p><a class="gmail-compose" target="_blank" rel="noopener">כתיבה בג׳ימייל</a><a class="local-compose">פתיחה בתוכנת הדואר</a><input readonly dir="ltr" aria-label="כתובת המייל של המכון"><button type="button" class="copy-address" aria-live="polite">העתקת הכתובת</button>';
+mailBox.innerHTML='<form method="dialog"><button aria-label="סגירה">×</button></form><h2 id="write-title">כתבו למכון</h2><form class="newsletter-form write-form"><label>שם<input type="text" name="name" autocomplete="name" required></label><label>טלפון<input type="tel" name="phone" inputmode="tel" autocomplete="tel" dir="ltr" pattern="[+0-9 \\-]{9,16}" title="מספר טלפון, לדוגמה 050-0000000" required></label><label>הודעה<textarea name="message" rows="3"></textarea></label><input type="text" name="website" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true"><button class="newsletter-submit" type="submit">שליחה</button><p class="newsletter-status" role="status"></p></form>';
 document.body.append(mailBox);
-const addressField=mailBox.querySelector('input'),copyMail=mailBox.querySelector('.copy-address');
+const writeForm=mailBox.querySelector('.write-form'),writeStatus=mailBox.querySelector('.newsletter-status');
+let mailSubject='';
 document.addEventListener('click',e=>{
  const link=e.target.closest('a[href^="mailto:"]');
- if(!link || mailBox.contains(link) || !mailBox.showModal || e.ctrlKey || e.metaKey)return;
+ if(!link || !mailBox.showModal || e.ctrlKey || e.metaKey)return;
  e.preventDefault();
- const mail=new URL(link.href);
- addressField.value=decodeURIComponent(mail.pathname);
- copyMail.textContent='העתקת הכתובת';
- mailBox.querySelector('.gmail-compose').href='https://mail.google.com/mail/?'+new URLSearchParams({view:'cm',fs:'1',to:addressField.value,su:mail.searchParams.get('subject')||'',body:mail.searchParams.get('body')||''});
- mailBox.querySelector('.local-compose').href=link.href;
+ mailSubject=new URL(link.href).searchParams.get('subject')||'';
+ writeStatus.textContent='';
  mailBox.showModal();
+ writeForm.elements.name.focus();
 });
-copyMail.onclick=async()=>{
- try{await navigator.clipboard.writeText(addressField.value);copyMail.textContent='הכתובת הועתקה'}
- catch{addressField.select();copyMail.textContent='הכתובת מסומנת להעתקה'}
-};
+writeForm.addEventListener('submit',e=>{
+ e.preventDefault();
+ submitEnquiry(writeForm,writeStatus,'mail_button',{subject:mailSubject});
+});
 mailBox.onclick=e=>{if(e.target===mailBox){const r=mailBox.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)mailBox.close()}};
 
 const navToggle = document.getElementById('navToggle');
@@ -227,8 +226,37 @@ document.querySelectorAll('.video-frame[data-youtube-id]').forEach(frame => {
   }, { once: true });
 });
 
-/* Enquiry forms on the inner pages: like the home form, they open a ready mail or WhatsApp message,
-   so no enquiry depends on the server sending mail. */
+/* Forms are sent straight to the institute's mailbox. The endpoint is a Google Apps Script in the institute's account. */
+const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxLJlKq39FjrXofSAEzE4SdR31Mv8uAa2CTlPWRyOWARPiAApPaYREeBoTxIecEd0YJ/exec';
+async function sendForm(form, extra = {}) {
+  const data = new URLSearchParams(new FormData(form));
+  data.set('page', decodeURI(window.location.pathname));
+  Object.entries(extra).forEach(([key, value]) => data.set(key, value));
+  const response = await fetch(FORM_ENDPOINT, { method: 'POST', body: data });
+  const result = await response.json();
+  if (!response.ok || !result.ok) throw new Error(result.error || 'send_failed');
+}
+/* Sends an enquiry and reports in the page, without opening a mail program. */
+async function submitEnquiry(form, status, formName, extra) {
+  const button = form.querySelector('[type="submit"]');
+  if (button.disabled) return;
+  button.disabled = true;
+  status.classList.remove('ok', 'error');
+  status.textContent = 'שולח...';
+  try {
+    await sendForm(form, extra);
+    status.classList.add('ok');
+    status.textContent = 'הפרטים התקבלו. נחזור אליך בהקדם.';
+    trackEvent('generate_lead', { form_name: formName, page_path: window.location.pathname });
+    form.reset();
+  } catch (error) {
+    status.classList.add('error');
+    status.textContent = 'הפרטים לא נשלחו. אפשר לנסות שוב או להתקשר: 053-4177677';
+  } finally {
+    button.disabled = false;
+  }
+}
+
 const contactForm = document.getElementById('contactForm');
 const formStatus = document.getElementById('formStatus');
 if (contactForm) {
@@ -253,13 +281,7 @@ if (contactForm) {
   };
   contactForm.addEventListener('submit', event => {
     event.preventDefault();
-    track('email');
-    const link = document.createElement('a');
-    link.href = 'mailto:Y0548431060@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(message());
-    document.body.append(link);
-    link.click();
-    link.remove();
-    opened();
+    submitEnquiry(contactForm, formStatus, contactForm.dataset.formName || 'contact', { subject });
   });
   document.getElementById('contactWhatsapp')?.addEventListener('click', () => {
     if (!contactForm.reportValidity()) return;
@@ -291,10 +313,11 @@ if (contactForm) {
     .newsletter-dialog>p{margin:0 auto 22px;max-width:440px;line-height:1.7;color:#5b4c3e}
     .newsletter-form{display:grid;gap:12px;text-align:right}
     .newsletter-form label{font-weight:700}
-    .newsletter-form input[type="text"],.newsletter-form input[type="email"]{width:100%;box-sizing:border-box;margin-top:5px;padding:13px 14px;border:1px solid #c9aa72;border-radius:12px;background:#fff;font:inherit}
+    .newsletter-form input[type="text"],.newsletter-form input[type="email"],.write-form input[type="tel"],.write-form textarea{width:100%;box-sizing:border-box;margin-top:5px;padding:13px 14px;border:1px solid #c9aa72;border-radius:12px;background:#fff;font:inherit}
     .newsletter-consent{display:flex;gap:9px;align-items:flex-start;font-size:.9rem;font-weight:500!important;line-height:1.45}
     .newsletter-consent input{margin-top:4px}
     .newsletter-submit{padding:14px 20px;border:0;border-radius:13px;background:#5a4330;color:#fffdf8;font:700 1rem Assistant,sans-serif;cursor:pointer}
+    dialog.write-mail .write-form .newsletter-submit{position:static;inset:auto;width:100%;height:auto;margin:0;padding:14px 20px;border:0;border-radius:13px;background:#5a4330;color:#fffdf8;font:700 1rem Assistant,sans-serif;line-height:1.4}
     .newsletter-submit:disabled{opacity:.65;cursor:wait}
     .newsletter-status{min-height:24px;margin:2px 0 0;text-align:center;font-weight:700}
     .newsletter-status.ok{color:#27623c}.newsletter-status.error{color:#8a2f2f}
@@ -380,9 +403,7 @@ if (contactForm) {
     status.className = 'newsletter-status';
     status.textContent = 'רושם אותך...';
     try {
-      const response = await fetch('/contact-handler.php', { method: 'POST', body: new FormData(form) });
-      const data = await response.json();
-      if (!response.ok || !data.ok) throw new Error(data.error || 'signup_failed');
+      await sendForm(form);
       localStore.setItem(SUBSCRIBED_KEY, '1');
       status.classList.add('ok');
       status.textContent = 'בקשת ההצטרפות למאמר השבועי התקבלה.';
@@ -398,7 +419,7 @@ if (contactForm) {
   });
 })();
 
-/* Short enquiry form: opens a ready WhatsApp or mail message, so no enquiry depends on the server sending mail. */
+/* Short enquiry form: sent directly, or as a ready WhatsApp message. */
 (() => {
   const lead = document.getElementById('leadForm');
   if (!lead) return;
@@ -407,13 +428,7 @@ if (contactForm) {
   const track = channel => trackEvent(channel + '_click', { contact_channel: channel, form_name: 'home_lead', page_path: window.location.pathname });
   lead.addEventListener('submit', event => {
     event.preventDefault();
-    track('email');
-    /* A real mailto link, so the shared "write to us" window offers Gmail or the mail program. */
-    const link = document.createElement('a');
-    link.href = 'mailto:Y0548431060@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(message());
-    document.body.append(link);
-    link.click();
-    link.remove();
+    submitEnquiry(lead, lead.querySelector('.lead-status'), 'home_lead', { subject });
   });
   document.getElementById('leadWhatsapp').addEventListener('click', () => {
     if (!lead.reportValidity()) return;
