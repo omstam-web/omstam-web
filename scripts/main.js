@@ -1,13 +1,36 @@
 const GA_MEASUREMENT_ID = 'G-8GQR21S72Y';
+// Visits from the institute's own browsers, and from local previews, are not counted.
+// /?internal=1 marks this browser as our own; /?internal=0 removes the mark.
+const internalParam = new URLSearchParams(window.location.search).get('internal');
+let isInternalVisit = false;
+try {
+  if (internalParam === '1') window.localStorage.setItem('omstam_internal', '1');
+  if (internalParam === '0') window.localStorage.removeItem('omstam_internal');
+  isInternalVisit = window.localStorage.getItem('omstam_internal') === '1';
+} catch {}
+const countVisit = /^(www\.)?omstam\.com$/.test(window.location.hostname) && !isInternalVisit;
 window.dataLayer = window.dataLayer || [];
 window.gtag = window.gtag || function gtag() { window.dataLayer.push(arguments); };
-window.gtag('js', new Date());
-window.gtag('config', GA_MEASUREMENT_ID, { send_page_view: true });
+if (countVisit) {
+  window.gtag('js', new Date());
+  window.gtag('config', GA_MEASUREMENT_ID, { send_page_view: true });
 
-const analyticsScript = document.createElement('script');
-analyticsScript.async = true;
-analyticsScript.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
-document.head.appendChild(analyticsScript);
+  const analyticsScript = document.createElement('script');
+  analyticsScript.async = true;
+  analyticsScript.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
+  document.head.appendChild(analyticsScript);
+}
+if (internalParam === '1' || internalParam === '0') {
+  const note = document.createElement('p');
+  note.setAttribute('role', 'status');
+  note.textContent = isInternalVisit ? 'הכניסות מהדפדפן הזה לא ייספרו מעכשיו.' : 'הכניסות מהדפדפן הזה נספרות.';
+  note.style.cssText = 'position:fixed;top:110px;left:50%;transform:translateX(-50%);z-index:9999;margin:0;padding:16px 34px;border-radius:999px;background:#2a1712;color:#fffdf6;font-size:1.05rem;text-align:center;width:max-content;max-width:86vw';
+  document.body.append(note);
+  setTimeout(() => note.remove(), 8000);
+  const cleanUrl = new URL(window.location.href);
+  cleanUrl.searchParams.delete('internal');
+  window.history.replaceState(null, '', cleanUrl);
+}
 
 const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();
