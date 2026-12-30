@@ -38,14 +38,14 @@ if (year) year.textContent = new Date().getFullYear();
 const onHome = document.body.classList.contains('home-course');
 const skin = document.createElement('link');
 skin.rel='stylesheet';
-skin.href='/assets/atelier-01/site.css?v=6';
+skin.href='/assets/atelier-01/site.css?v=7';
 document.head.append(skin);
 const menu=document.querySelector('.site-header .main-nav');
 if(menu && !onHome){
  menu.id='mainNav';
  menu.innerHTML='<a href="/קורס-כתיבת-סתם-ספרדי/">קורס כתיבת סת״ם</a><a href="/שיפור-כתב-והשתלמויות/">שיפור והשתלמויות</a><a href="/מאמרים/">מאמרים</a><a href="/צורות-האותיות-בכתב-הספרדי/">צורות האותיות</a><a href="/הרצאות-סדנאות-וצפייה/">הרצאות וסרטונים</a><a href="/#evening-class">פרטים והרשמה</a>';
  const brand=document.querySelector('.site-header .brand');
- if(brand){brand.textContent='מכון אמנות הסת״ם';brand.href='/'}
+ if(brand){const name=document.createElement('span');name.textContent='מכון אמנות הסת״ם';brand.replaceChildren(name);brand.href='/'}
  if(!document.getElementById('navToggle'))menu.insertAdjacentHTML('beforebegin','<button type="button" class="nav-toggle" id="navToggle" aria-label="תפריט" aria-expanded="false"><span></span><span></span><span></span></button>');
  document.getElementById('navToggle').setAttribute('aria-controls','mainNav');
  menu.setAttribute('aria-label', 'ניווט ראשי');
