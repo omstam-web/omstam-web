@@ -404,3 +404,9 @@ footer{background:url(paper.webp) center/cover}
  .hero .contacts .cta{font-size:16px}
  .lead-form{grid-template-columns:1fr}
 }
+
+/* The institute's own STaM lettering, made by Rabbi Yochai Ohayon. Built with ../font/build.js: letters and basic marks only. */
+@font-face{font-family:"Amanut HaStam Web";src:url(/assets/fonts/amanut-hastam.woff?v=13) format("woff");font-display:swap;unicode-range:U+20,U+2C-2E,U+3A,U+3F,U+A0,U+5BE,U+5D0-5EA,U+5F3-5F4,U+2013-2014,U+2019,U+201D}
+.home-course #hero-title{font-family:"Amanut HaStam Web",var(--book);font-weight:400;font-synthesis:none;letter-spacing:0;line-height:1.24;-webkit-text-stroke:.012em currentColor}
+.home-course #hero-title:after{margin-top:14px}
+@media(min-width:901px){.home-course #hero-title{font-size:min(5.3vw,112px)}.home-course.course-short #hero-title{font-size:clamp(44px,4.9vw,100px)}}

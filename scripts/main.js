@@ -38,7 +38,7 @@ if (year) year.textContent = new Date().getFullYear();
 const onHome = document.body.classList.contains('home-course');
 const skin = document.createElement('link');
 skin.rel='stylesheet';
-skin.href='/assets/atelier-01/site.css?v=5';
+skin.href='/assets/atelier-01/site.css?v=6';
 document.head.append(skin);
 const menu=document.querySelector('.site-header .main-nav');
 if(menu && !onHome){
