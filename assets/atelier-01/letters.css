@@ -51,3 +51,11 @@
 .art-video .video-frame:has(iframe){display:block;padding:0}
 .art-video iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:30px;box-shadow:var(--stone)}
 @media(max-width:760px){.art-video{grid-template-columns:1fr;gap:26px;padding:44px 6% 50px}}
+
+/* Landscape sheet (version 3) */
+@media(min-width:901px){.letters-top{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)}}
+.sheet{width:min(calc(100% - 54px),860px);border-radius:10px}
+.sheet a{display:block;border-radius:inherit}
+.sheet a:focus-visible{outline:3px solid var(--wine);outline-offset:20px}
+.sheet .covers i{border-radius:13%/12%}
+@media(max-width:760px){.sheet{width:calc(100% - 22px);margin:18px auto 34px;box-shadow:0 0 0 6px #fff,0 0 0 8px #d3bd9f,0 0 0 11px #eadbc6,0 12px 24px 8px #4926182b}}
